@@ -83,15 +83,20 @@ describe('desktop layout', () => {
       .each(($line) => cy.wrap($line).should('have.css', 'white-space', 'nowrap'))
   })
 
-  it('caps the content width and keeps equal margins on wide screens', () => {
+  it('caps the four card and review sections without narrowing About or Impact', () => {
     cy.viewport(1920, 1080)
-    cy.get('#organizations .container, #portfolio .container, #profile .container').each(($container) => {
+    cy.get('#organizations .container, #portfolio .container, #reviews .container, #recognition .container').each(($container) => {
       const container = $container[0]
       const bounds = container.getBoundingClientRect()
       const viewportWidth = container.ownerDocument.documentElement.clientWidth
       expect(bounds.width).to.be.at.most(1024)
       expect(bounds.left).to.be.closeTo(viewportWidth - bounds.right, 1)
       expect(bounds.left).to.be.at.least(64)
+    })
+    cy.get('#profile > .container, #skills > .container, #impact > .container').each(($container) => {
+      const container = $container[0]
+      const originalWidth = 60 * Number.parseFloat(getComputedStyle(container).fontSize)
+      expect(container.getBoundingClientRect().width).to.be.closeTo(originalWidth, 1)
     })
     cy.get('#organizations').should(($section) => {
       expect($section[0].getBoundingClientRect().height).to.be.lessThan(900)
