@@ -83,20 +83,14 @@ describe('desktop layout', () => {
       .each(($line) => cy.wrap($line).should('have.css', 'white-space', 'nowrap'))
   })
 
-  it('caps the four card and review sections without narrowing About or Impact', () => {
+  it('slightly insets the four card and review sections on wide screens', () => {
     cy.viewport(1920, 1080)
-    cy.get('#organizations .container, #portfolio .container, #reviews .container, #recognition .container').each(($container) => {
-      const container = $container[0]
-      const bounds = container.getBoundingClientRect()
-      const viewportWidth = container.ownerDocument.documentElement.clientWidth
-      expect(bounds.width).to.be.at.most(1024)
-      expect(bounds.left).to.be.closeTo(viewportWidth - bounds.right, 1)
-      expect(bounds.left).to.be.at.least(64)
-    })
-    cy.get('#profile > .container, #skills > .container, #impact > .container').each(($container) => {
-      const container = $container[0]
-      const originalWidth = 60 * Number.parseFloat(getComputedStyle(container).fontSize)
-      expect(container.getBoundingClientRect().width).to.be.closeTo(originalWidth, 1)
+    cy.get('#profile .main-content').then(($about) => {
+      const left = $about[0].getBoundingClientRect().left
+      cy.get('#portfolio .content-group > .media-title, #organizations article:first-child h4, #reviews .content-group > .media-title, #recognition .content-group > .media-title')
+        .each(($heading) => {
+          expect($heading[0].getBoundingClientRect().left - left).to.be.closeTo(32, 1)
+        })
     })
     cy.get('#organizations').should(($section) => {
       expect($section[0].getBoundingClientRect().height).to.be.lessThan(900)
