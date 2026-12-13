@@ -55,7 +55,7 @@ describe('projects content', () => {
   it('links Whimsy Grove to its itch.io release', () => {
     cy.contains('#portfolio article h4', 'Whimsy Grove').closest('article').within(() => {
       cy.get('p').should('contain.text', 'Feeling whimsical? Create a dreamscape!')
-      cy.get('a.button').should('have.text', 'Play').and('have.attr', 'href', 'https://bunhouse.itch.io/whimsy-grove/')
+      cy.get('a.button').should('have.text', 'Play (opens in new tab)').and('have.attr', 'href', 'https://bunhouse.itch.io/whimsy-grove/')
     })
   })
 
