@@ -57,6 +57,15 @@ describe('scroll behavior', () => {
     cy.get('#recognition').should('be.visible')
   })
 
+  it('returns to the top and clears the fragment on refresh', () => {
+    cy.visit('/#recognition')
+    cy.get('#recognition').should('be.visible')
+    cy.reload()
+    cy.location('hash').should('eq', '')
+    cy.window().its('scrollY').should('eq', 0)
+    cy.get('#header').should('be.visible')
+  })
+
   it('reveals section navigation on mobile only after passing the hero', () => {
     cy.viewport(390, 844)
     cy.visit('/')
@@ -149,16 +158,47 @@ describe('scroll behavior', () => {
     })
   })
 
-  it('keeps a refreshed Impact fragment aligned beneath the navbar', () => {
+  ;[['desktop', 1280, 844], ['mobile', 390, 844]].forEach(([label, width, height]) => {
+    it(`plays the Connect arrival animation on the first click from page bottom (${label})`, () => {
+      cy.viewport(width, height)
+      cy.visit('/#recognition')
+      cy.get('#section-nav').should('be.visible')
+      cy.scrollTo('bottom')
+      cy.location('hash').should('eq', '#recognition')
+      cy.get('#connect').then(($connect) => {
+        const beforeHeight = $connect.outerHeight()
+        cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
+        cy.get('#connect .contact-arrival').should('exist')
+        cy.get('#connect').should(($updatedConnect) => {
+          expect($updatedConnect.outerHeight()).to.equal(beforeHeight)
+        })
+      })
+    })
+  })
+
+  it('replays the Connect arrival animation on repeated clicks from page bottom', () => {
+    cy.viewport(390, 844)
+    cy.visit('/#recognition')
+    cy.get('#section-nav').should('be.visible')
+    cy.scrollTo('bottom')
+    cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
+    cy.get('#connect .contact-arrival').should('exist')
+    cy.get('#connect').then(($connect) => {
+      const beforeHeight = $connect.outerHeight()
+      cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
+      cy.get('#connect .contact-arrival').should('exist')
+      cy.get('#connect').should(($updatedConnect) => {
+        expect($updatedConnect.outerHeight()).to.equal(beforeHeight)
+      })
+    })
+  })
+
+  it('clears a refreshed Impact fragment and returns to the top', () => {
     cy.visit('/#impact')
     cy.reload()
-    cy.get('#section-nav').should('be.visible')
-    cy.get('#impact').should(($impact) => {
-      const nav = $impact[0].ownerDocument.querySelector('#section-nav')
-      const difference = $impact[0].getBoundingClientRect().top
-        - nav.getBoundingClientRect().bottom
-      expect(Math.abs(difference)).to.be.lessThan(12)
-    })
+    cy.location('hash').should('eq', '')
+    cy.window().its('scrollY').should('eq', 0)
+    cy.get('#header').should('be.visible')
   })
 
   it('updates the highlighted section while manually scrolling in both directions', () => {
@@ -218,7 +258,7 @@ describe('scroll behavior', () => {
     cy.get('#section-nav a[href="#portfolio"]')
       .should('have.attr', 'aria-current', 'page')
       .and('have.css', 'color', 'rgb(255, 255, 255)')
-      .and('have.css', 'font-weight', '300')
+      .and('have.css', 'font-weight', '600')
     cy.get('#section-nav a[aria-current="page"]').should('have.length', 1)
     cy.get('#section-nav a[href="#about"]').should('not.have.attr', 'aria-current')
 
@@ -229,7 +269,7 @@ describe('scroll behavior', () => {
     cy.get('#section-nav a[href="#reviews"]')
       .should('have.attr', 'aria-current', 'page')
       .and('have.css', 'color', 'rgb(255, 255, 255)')
-      .and('have.css', 'font-weight', '300')
+      .and('have.css', 'font-weight', '600')
     cy.get('#section-nav a[aria-current="page"]').should('have.length', 1)
     cy.get('#section-nav a[href="#portfolio"]').should('not.have.attr', 'aria-current')
 
@@ -323,8 +363,8 @@ describe('scroll behavior', () => {
     cy.get('#section-nav a[href="#portfolio"]')
       .should('have.attr', 'aria-current', 'page')
       .and('have.css', 'color', 'rgb(255, 255, 255)')
-      .and('have.css', 'font-weight', '300')
-      .and('have.css', 'font-weight', '300')
+      .and('have.css', 'font-weight', '600')
+      .and('have.css', 'font-weight', '600')
 
     cy.window().then((win) => {
       win.dispatchEvent(new Event('wheel'))
@@ -333,8 +373,8 @@ describe('scroll behavior', () => {
     cy.get('#section-nav a[href="#reviews"]')
       .should('have.attr', 'aria-current', 'page')
       .and('have.css', 'color', 'rgb(255, 255, 255)')
-      .and('have.css', 'font-weight', '300')
-      .and('have.css', 'font-weight', '300')
+      .and('have.css', 'font-weight', '600')
+      .and('have.css', 'font-weight', '600')
     cy.get('#section-nav a[href="#portfolio"]').should('not.have.attr', 'aria-current')
   })
 

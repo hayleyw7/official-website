@@ -24,6 +24,10 @@
 	color: v.$color-white-75;
 }
 
+.main.style2 .entity-icon-fallback {
+	color: v.$color-white;
+}
+
 .main.style2 a {
 	border-bottom-color: v.$color-white-50;
 }
@@ -33,6 +37,11 @@
 }
 
 .main.style2 h1, .main.style2 h2, .main.style2 h3, .main.style2 h4, .main.style2 h5, .main.style2 h6, .main.style2 strong, .main.style2 b {
+	color: #ffffff;
+}
+
+.main.style2 .media-title,
+.main.style2 article h4 {
 	color: #ffffff;
 }
 
@@ -105,20 +114,30 @@
 	color: #ffffff;
 }
 
-#header,
+#header {
+	min-height: 100vh;
+	align-content: center;
+}
+
+#about,
 #impact,
 #portfolio,
 #reviews,
-#recognition {
-	min-height: 100vh;
+#recognition,
+#organizations {
+	min-height: calc(100vh - var(--section-nav-height, 3.25rem));
 	align-content: center;
+}
+
+// Cover the fractional-pixel edge between the fixed nav and full-height sections.
+#organizations {
+	min-height: calc(100vh - var(--section-nav-height, 3.25rem) + 1px);
 }
 
 #about {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	min-height: calc(100vh - var(--section-nav-height, 3.25rem));
 }
 
 #skills {
@@ -500,11 +519,16 @@ body.is-preload #header:after {
 	animation-delay: v.$duration-contact-step * 3;
 }
 
-#connect .connect-action .contact-arrival {
-	animation: none;
+#connect .connect-action .button {
+	/* Keep clipping and the inline-block baseline stable before and during replay. */
 	overflow: hidden;
 	position: relative;
 	isolation: isolate;
+	vertical-align: top;
+}
+
+#connect .connect-action .contact-arrival {
+	animation: none;
 }
 
 #connect .connect-action .contact-arrival::after {
@@ -562,3 +586,4 @@ body.is-preload #header:after {
 	margin-left: 0;
 	padding: 0;
 }
+

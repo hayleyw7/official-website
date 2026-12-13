@@ -76,6 +76,27 @@ describe('mobile and narrow layout', () => {
         })
       })
 
+      it('slightly emphasizes the active mobile navigation link', () => {
+        cy.get('#section-nav a[href="#about"]').invoke('attr', 'aria-current', 'page')
+          .should('have.css', 'font-weight', '600')
+      })
+
+      it('fits the 11px small-screen navigation across supported phone widths', () => {
+        for (const width of [320, 360, 384, 412, 480]) {
+          cy.viewport(width, 844)
+          cy.visitHome()
+          cy.window().then((window) => window.scrollTo(0, window.innerHeight))
+          cy.get('#section-nav').should('be.visible')
+          cy.get('#section-nav a').each(($link) => {
+            const bounds = $link[0].getBoundingClientRect()
+            expect(bounds.left).to.be.at.least(0)
+            expect(bounds.right).to.be.at.most(width)
+            expect(bounds.width).to.be.greaterThan(0)
+          })
+          cy.assertNoHorizontalOverflow()
+        }
+      })
+
       it('keeps the second navigation row centered with balanced visible gaps', () => {
         revealSectionNav()
         cy.get('#section-nav li:nth-child(5) a, #section-nav li:nth-child(6) a, #section-nav li:nth-child(7) a')
@@ -92,13 +113,14 @@ describe('mobile and narrow layout', () => {
           })
       })
 
-      it('subtracts the navbar height from the About minimum height', () => {
+      it('subtracts the navbar height from every full-height content section', () => {
         revealSectionNav()
         cy.get('#section-nav').then(($nav) => {
-          cy.get('#about').should(($intro) => {
-            const expected = height - $nav[0].getBoundingClientRect().height
-            const actual = Number.parseFloat(getComputedStyle($intro[0]).minHeight)
-            expect(actual).to.be.closeTo(expected, 1)
+          const expected = height - $nav[0].getBoundingClientRect().height
+          cy.get('#about, #impact, #portfolio, #reviews, #recognition, #organizations').each(($section) => {
+            const actual = Number.parseFloat(getComputedStyle($section[0]).minHeight)
+            const extraCoverage = $section[0].id === 'organizations' ? 2 : 0
+            expect(actual, `${$section[0].id} minimum height`).to.be.closeTo(expected + extraCoverage, 1)
           })
         })
       })
@@ -144,9 +166,18 @@ describe('mobile and narrow layout', () => {
         cy.get('#impact ul.major-icons li .icon').first().then(($icon) => {
           const bounds = $icon[0].getBoundingClientRect()
           const glyph = getComputedStyle($icon[0], '::before')
-      expect(bounds.width).to.be.closeTo(90.5, 1)
-      expect(bounds.height).to.be.closeTo(90.5, 1)
-          expect(glyph.fontSize).to.equal('30px')
+      const expectedDiamond = width <= 360 ? 76.9 : 90.5
+      expect(bounds.width).to.be.closeTo(expectedDiamond, 1)
+      expect(bounds.height).to.be.closeTo(expectedDiamond, 1)
+          expect(glyph.fontSize).to.equal(width <= 360 ? '24px' : '26px')
+        })
+      })
+
+      it('keeps mobile Impact diamonds visually separated', () => {
+        cy.get('#impact ul.major-icons li .icon').then(($icons) => {
+          const firstRow = [...$icons].slice(0, 3).map((icon) => icon.getBoundingClientRect())
+          expect(firstRow[1].left).to.be.greaterThan(firstRow[0].right)
+          expect(firstRow[2].left).to.be.greaterThan(firstRow[1].right)
         })
       })
 
@@ -178,7 +209,7 @@ describe('mobile and narrow layout', () => {
 
       it('keeps the intro heading as one concise role title', () => {
         cy.get('#profile .main-content h2')
-          .should('have.text', 'Usability-Centered Engineering')
+          .should('have.text', 'Usability-Focused Engineering')
           .and('not.have.descendants', '.mobile-line-break')
         cy.get('#impact h2 .mobile-line-break')
           .should('have.css', 'display', 'block')
@@ -205,7 +236,7 @@ describe('mobile and narrow layout', () => {
         cy.get('#recognition .content-group:first-of-type')
           .should('have.css', 'margin-top', '0px')
         cy.get('#recognition .content-group:not(:first-of-type)')
-          .should('have.length', 2)
+          .should('have.length', 1)
           .each(($group) => {
             cy.wrap($group).should('have.css', 'margin-top', '12px')
           })

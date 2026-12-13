@@ -14,15 +14,16 @@ describe('keyboard accessibility', () => {
     const recognitionTitles = [
       'Volunteer of the Month',
       'Arrows Making an Impact',
-      'Code The Dream',
       'Turing Alumni Showcase',
       'The Cognitive Edge',
       'Neurodiverse Hackers',
       'Sound Bytes',
-      'Wikipedia',
-      'GEN & Biotech News',
+      'Wikipedia: ND In Tech',
+      'Wikipedia: CBN',
+      'GEN Biotech News',
       'Seed to Sound',
       'The Rooster',
+      'Autistic Techie',
       'Neurodiversity In Tech',
       'Colorado Badged Network',
     ]
@@ -31,13 +32,16 @@ describe('keyboard accessibility', () => {
       'About',
       'Impact',
       'Portfolio',
+      'Orgs',
       'Reviews',
       'Recognition',
-      'Organizations',
       'Connect',
       ...projectTitles,
+      'Neurodiversity In Tech',
+      'Colorado Badged Network',
       'View reviews on LinkedIn (opens in new tab)',
-      ...recognitionTitles,
+      ...recognitionTitles.slice(0, 12),
+      
       'Email',
       'Twitter profile (opens in new tab)',
       'GitHub profile (opens in new tab)',
@@ -47,7 +51,7 @@ describe('keyboard accessibility', () => {
     cy.get('a[href]').then(($links) => {
       const actualOrder = [...$links].map((link) => (
         link.getAttribute('aria-label')
-        || link.closest('article')?.querySelector('h4')?.textContent
+        || link.closest('article')?.querySelector('h4')?.innerText
         || link.textContent.trim()
       ))
       expect(actualOrder).to.deep.equal(expectedOrder)

@@ -98,6 +98,20 @@ export default function SectionNav({ onContactNavigate }) {
     }
 
     const restoreInitialHash = () => {
+      const navigation = window.performance.getEntriesByType('navigation')[0]
+      if (navigation?.type === 'reload') {
+        if (window.location.hash) {
+          window.history.replaceState(
+            null,
+            '',
+            `${window.location.pathname}${window.location.search}`,
+          )
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' })
+        updateActiveSection()
+        return
+      }
+
       const { hash } = window.location
       if (!hash) return
 
@@ -143,6 +157,8 @@ export default function SectionNav({ onContactNavigate }) {
     const alreadyAtTarget = target
       && Math.abs(target.getBoundingClientRect().top - getNavInset()) <= 2
     const alreadyAtDestination = window.location.hash === href
+    const alreadyAtPageBottom = window.scrollY + window.innerHeight
+      >= document.documentElement.scrollHeight - 2
     explicitSelectionRef.current = { href, settled: false, scrollY: window.scrollY }
     scrollToSection(href, { focusTarget: true })
     setActiveHref(href)
@@ -157,7 +173,9 @@ export default function SectionNav({ onContactNavigate }) {
 
     if ('onscrollend' in window) {
       window.addEventListener('scrollend', settleSelection, { once: true })
-      if (alreadyAtTarget || alreadyAtDestination) window.requestAnimationFrame(settleSelection)
+      if (alreadyAtTarget || alreadyAtDestination || alreadyAtPageBottom) {
+        window.requestAnimationFrame(settleSelection)
+      }
     } else {
       window.setTimeout(settleSelection, 1000)
     }

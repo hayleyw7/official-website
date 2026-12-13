@@ -36,8 +36,8 @@
 	.skill-col {
 		box-sizing: border-box;
 		display: flex;
-		column-gap: 0;
-		justify-content: space-evenly;
+		column-gap: 0.75rem;
+		justify-content: space-between;
 		margin-left: 0;
 		margin-right: 0;
 		padding-left: 0;
@@ -46,7 +46,25 @@
 	}
 
 	.skill {
-		flex: 0 0 auto;
+		flex: 1 1 0;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		text-align: center;
+	}
+}
+
+@media screen and (min-width: calc(v.$breakpoint-tablet + 1px)) and (max-width: v.$breakpoint-desktop) {
+	#profile .main-content-container {
+		width: 54%;
+	}
+
+	#profile .imp-medium {
+		width: 46%;
+	}
+
+	#profile img.avatar {
+		max-height: 20rem;
+		max-width: 20rem;
 	}
 }
 
@@ -61,6 +79,14 @@
 }
 
 @media screen and (min-width: calc(v.$breakpoint-tablet + 1px)) {
+	#about {
+		--section-padding-y: 2em;
+	}
+
+	#skills .row > .col-6 {
+		width: 100%;
+	}
+
 	.avatar-container.image.fit {
 		display: flex;
 		justify-content: flex-end;
@@ -134,13 +160,13 @@
 	}
 
 	#impact ul.major-icons {
-		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-template-columns: repeat(6, 4.5em);
+		justify-content: center;
 		row-gap: 0;
-		transform: translateX(-1.5em);
 	}
 
 	#impact ul.major-icons li {
-		padding: 0.75em;
+		padding: 0.75em 0;
 	}
 
 	#impact ul.major-icons li .icon {
@@ -191,7 +217,7 @@
 	/* List */
 
 	.major-icons-container {
-		margin-bottom: 2em;
+		margin-bottom: 2.25em;
 		width: 100%;
 		justify-content: stretch;
 		align-items: stretch;
@@ -336,6 +362,47 @@
 	}
 }
 
+@media screen and (max-width: 736px) {
+	#organizations {
+		min-height: calc(100vh - var(--section-nav-height, 3.25rem) + 2px);
+	}
+
+	#contact {
+		background-attachment: scroll;
+	}
+
+	#impact,
+	#portfolio,
+	#reviews,
+	#recognition {
+		padding-top: calc(var(--section-padding-y) + 0.75em);
+		padding-bottom: calc(var(--section-padding-y) + 0.75em);
+	}
+
+	#skills {
+		margin-top: 0.5em;
+		margin-bottom: 0.5em;
+	}
+
+	#profile .avatar-container.image.fit {
+		padding-top: 0.5em;
+	}
+
+}
+
+@media screen and (min-width: 737px) {
+	#skills {
+		margin-top: 0.75em;
+	}
+}
+
+@media screen and (min-width: v.$breakpoint-wide) {
+	#profile .avatar-container {
+		transform: translateY(0.75em);
+	}
+
+}
+
 /* XSmall */
 
 @media screen and (max-width: v.$breakpoint-mobile) {
@@ -355,12 +422,27 @@
 	}
 
 	ul.major-icons {
-		row-gap: 1.5rem;
-		column-gap: 0.15rem;
+		row-gap: 2.25rem;
+		column-gap: 2.25rem;
+		margin-top: 1.5rem;
+		grid-template-columns: repeat(3, 4rem);
+		justify-content: center;
+		padding-inline: 0;
+		box-sizing: border-box;
+	}
+
+	#impact .major-icons-container {
+		padding-top: 0;
+		box-sizing: border-box;
+	}
+
+	#impact ul.major-icons {
+		margin-top: 0.9rem;
 	}
 
 	ul.major-icons li {
-		padding: 0.55rem 0.1rem;
+		padding: 0;
+		box-sizing: border-box;
 	}
 
 	ul.major-icons li .icon {
@@ -370,7 +452,7 @@
 	}
 
 	ul.major-icons li .icon:before {
-		font-size: 30px;
+		font-size: 26px;
 	}
 
 	#portfolio p,
@@ -427,6 +509,22 @@
 
 	#contact .copyright li:first-child {
 		margin-top: 0;
+	}
+}
+
+@media screen and (max-width: 360px) {
+	ul.major-icons {
+		grid-template-columns: repeat(3, 3.4rem);
+	}
+
+	ul.major-icons li .icon {
+		height: 3.4rem;
+		line-height: 3.4rem;
+		width: 3.4rem;
+	}
+
+	ul.major-icons li .icon:before {
+		font-size: 24px;
 	}
 }
 
