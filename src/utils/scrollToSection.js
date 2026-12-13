@@ -6,7 +6,7 @@ export function measureSectionNavHeight(nav = document.querySelector('#section-n
   if (!nav) return 0
 
   const liveHeight = nav.getBoundingClientRect().height
-  if (liveHeight > 0) return Math.ceil(liveHeight)
+  if (liveHeight > 0) return liveHeight
 
   const wasHidden = nav.hidden
   const previousVisibility = nav.style.visibility
@@ -15,7 +15,7 @@ export function measureSectionNavHeight(nav = document.querySelector('#section-n
   nav.hidden = false
   nav.style.visibility = 'hidden'
   nav.style.pointerEvents = 'none'
-  const measured = Math.ceil(nav.getBoundingClientRect().height)
+  const measured = nav.getBoundingClientRect().height
 
   nav.style.visibility = previousVisibility
   nav.style.pointerEvents = previousPointerEvents
@@ -97,8 +97,9 @@ export function scrollToSection(
   const target = getScrollTarget(href)
   if (!target) return
 
-  const anchorCorrection = href === '#impact' ? 1 : 0
-  const top = Math.ceil(getSectionTop(target) - getNavInset() + anchorCorrection)
+  // Keep fractional geometry until the final scroll position. Rounding the
+  // nav height and the scroll target separately can overshoot the boundary.
+  const top = Math.round(getSectionTop(target) - getNavInset())
   const complete = () => {
     if (focusTarget) focusSectionTarget(target)
   }
