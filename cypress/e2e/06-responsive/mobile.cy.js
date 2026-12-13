@@ -113,15 +113,9 @@ describe('mobile and narrow layout', () => {
           })
       })
 
-      it('subtracts the navbar height from every full-height content section', () => {
-        revealSectionNav()
-        cy.get('#section-nav').then(($nav) => {
-          const expected = height - $nav[0].getBoundingClientRect().height
-          cy.get('#about, #impact, #portfolio, #reviews, #recognition, #organizations').each(($section) => {
-            const actual = Number.parseFloat(getComputedStyle($section[0]).minHeight)
-            const extraCoverage = $section[0].id === 'organizations' ? 2 : 0
-            expect(actual, `${$section[0].id} minimum height`).to.be.closeTo(expected + extraCoverage, 1)
-          })
+      it('lets each section size to its content without a viewport minimum', () => {
+        cy.get('#header, #about, #impact, #portfolio, #reviews, #recognition, #organizations').each(($section) => {
+          expect(getComputedStyle($section[0]).minHeight, $section[0].id).to.equal('0px')
         })
       })
 

@@ -4,8 +4,8 @@
 
 .container {
 	margin: 0 auto;
-	max-width: calc(100% - 4em);
-	width: 60em;
+	max-width: calc(100% - 2 * clamp(2.5rem, 5vw, 4rem));
+	width: 64rem;
 }
 
 .container.xsmall {

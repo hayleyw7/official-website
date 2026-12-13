@@ -83,6 +83,22 @@ describe('desktop layout', () => {
       .each(($line) => cy.wrap($line).should('have.css', 'white-space', 'nowrap'))
   })
 
+  it('caps the content width and keeps equal margins on wide screens', () => {
+    cy.viewport(1920, 1080)
+    cy.get('#organizations .container, #portfolio .container, #profile .container').each(($container) => {
+      const container = $container[0]
+      const bounds = container.getBoundingClientRect()
+      const viewportWidth = container.ownerDocument.documentElement.clientWidth
+      expect(bounds.width).to.be.at.most(1024)
+      expect(bounds.left).to.be.closeTo(viewportWidth - bounds.right, 1)
+      expect(bounds.left).to.be.at.least(64)
+    })
+    cy.get('#organizations').should(($section) => {
+      expect($section[0].getBoundingClientRect().height).to.be.lessThan(900)
+      expect(getComputedStyle($section[0]).minHeight).to.equal('0px')
+    })
+  })
+
   it('has no horizontal page overflow', () => cy.assertNoHorizontalOverflow())
 
   it('left-aligns project and recognition card contents', () => {
