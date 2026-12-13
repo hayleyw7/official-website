@@ -52,10 +52,10 @@ describe('projects content', () => {
     cy.contains('#portfolio article h4', 'Flickmoji').should('not.exist')
   })
 
-  it('shows Whimsy Grove as coming soon with a disabled action', () => {
+  it('links Whimsy Grove to its itch.io release', () => {
     cy.contains('#portfolio article h4', 'Whimsy Grove').closest('article').within(() => {
       cy.get('p').should('contain.text', 'Feeling whimsical? Create a dreamscape!')
-      cy.get('button.button').should('be.disabled').and('have.text', 'Soon')
+      cy.get('a.button').should('have.text', 'Play (opens in new tab)').and('have.attr', 'href', 'https://bunhouse.itch.io/whimsy-grove/')
     })
   })
 

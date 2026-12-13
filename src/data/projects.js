@@ -13,9 +13,9 @@ export const projectGroups = [
       {
         title: 'Whimsy Grove',
         description: 'Feeling whimsical? Create a dreamscape!',
+        url: 'https://bunhouse.itch.io/whimsy-grove/',
         iconUrl: '/images/whimsy-grove-mushroom.svg',
-        label: 'Soon',
-        comingSoon: true,
+        label: 'Play',
       },
       /*
       {
