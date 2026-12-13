@@ -114,26 +114,6 @@
 	color: #ffffff;
 }
 
-#header {
-	min-height: 100vh;
-	align-content: center;
-}
-
-#about,
-#impact,
-#portfolio,
-#reviews,
-#recognition,
-#organizations {
-	min-height: calc(100vh - var(--section-nav-height, 3.25rem));
-	align-content: center;
-}
-
-// Cover the fractional-pixel edge between the fixed nav and full-height sections.
-#organizations {
-	min-height: calc(100vh - var(--section-nav-height, 3.25rem) + 1px);
-}
-
 #about {
 	display: flex;
 	flex-direction: column;

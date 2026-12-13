@@ -8,6 +8,12 @@
 	width: 60em;
 }
 
+@media screen and (min-width: calc(v.$breakpoint-tablet + 1px)) {
+	:is(#portfolio, #organizations, #reviews, #recognition) > .container {
+		width: calc(60em - 4rem);
+	}
+}
+
 .container.xsmall {
 	width: 15em;
 }

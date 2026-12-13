@@ -230,7 +230,7 @@ describe('scroll behavior', () => {
     cy.get('#section-nav a[href="#recognition"]').should('have.attr', 'aria-current', 'page')
   })
 
-  it('keeps Organizations active while its lower half is visible on desktop reverse-scroll', () => {
+  it('keeps Portfolio active until Organizations reaches the navigation', () => {
     cy.viewport(1280, 844)
     cy.visit('/')
     cy.get('#header').then(($header) => {
@@ -242,8 +242,8 @@ describe('scroll behavior', () => {
       win.dispatchEvent(new WheelEvent('wheel', { deltaY: -100 }))
       win.scrollTo(0, organizations.offsetTop - win.innerHeight / 2)
     })
-    cy.get('#section-nav a[href="#organizations"]').should('have.attr', 'aria-current', 'page')
-    cy.get('#section-nav a[href="#recognition"]').should('not.have.attr', 'aria-current')
+    cy.get('#section-nav a[href="#portfolio"]').should('have.attr', 'aria-current', 'page')
+    cy.get('#section-nav a[href="#organizations"]').should('not.have.attr', 'aria-current')
   })
 
   it('updates the highlighted mobile link after click navigation and manual scrolling', () => {
