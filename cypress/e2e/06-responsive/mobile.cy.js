@@ -1,9 +1,6 @@
 describe('mobile and narrow layout', () => {
   const revealSectionNav = () => {
-    cy.get('#header').then(($header) => {
-      const heroHeight = Math.ceil($header.outerHeight())
-      cy.window().then((win) => win.scrollTo(0, heroHeight + 1))
-    })
+    cy.get('#header .embark-btn').should('be.visible').click()
     cy.get('#section-nav').should('be.visible')
   }
 
@@ -85,8 +82,7 @@ describe('mobile and narrow layout', () => {
         for (const width of [320, 360, 384, 412, 480]) {
           cy.viewport(width, 844)
           cy.visitHome()
-          cy.window().then((window) => window.scrollTo(0, window.innerHeight))
-          cy.get('#section-nav').should('be.visible')
+          revealSectionNav()
           cy.get('#section-nav a').each(($link) => {
             const bounds = $link[0].getBoundingClientRect()
             expect(bounds.left).to.be.at.least(0)
@@ -113,8 +109,15 @@ describe('mobile and narrow layout', () => {
           })
       })
 
-      it('lets each section size to its content without a viewport minimum', () => {
-        cy.get('#header, #about, #impact, #portfolio, #reviews, #recognition, #organizations').each(($section) => {
+      it('keeps Embark full height and lets other sections size to their content', () => {
+        cy.get('#header').should(($hero) => {
+          const styles = getComputedStyle($hero[0])
+          expect(styles.minHeight).to.equal(`${height}px`)
+          expect(styles.alignContent).to.equal('center')
+          expect($hero[0].getBoundingClientRect().height).to.be.at.least(height)
+        })
+        cy.get('#section-nav').should('not.be.visible')
+        cy.get('#about, #impact, #portfolio, #reviews, #recognition, #organizations').each(($section) => {
           expect(getComputedStyle($section[0]).minHeight, $section[0].id).to.equal('0px')
         })
       })
