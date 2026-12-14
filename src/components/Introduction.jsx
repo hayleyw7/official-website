@@ -1,28 +1,21 @@
-import Skills from './Skills.jsx'
-
 export default function Introduction() {
   return (
     <section id="about">
       <section id="profile" className="main style1 main-top">
         <div className="container">
-          <div className="row gtr-150 main-content-container-parent">
-            <div className="col-6 col-12-medium main-content-container">
-              <header className="major main-content">
-                <h2><span className="intro-title-prefix">Usability-Focused</span>{' '}<span className="intro-title-role">Engineering</span></h2>
+          <div className="profile-layout">
+            <div className="profile-copy">
+              <header className="major">
+                <h2>About</h2>
               </header>
-              <p>Full-stack software engineer translating complex challenges into thoughtful, intuitive experiences.</p>
+              <p>Usability-focused software engineer translating complex challenges into thoughtful, intuitive experiences.</p>
               <p>Develops features and internal tools, untangles production bugs, and smooths out everyday tasks. Cares about accessible interfaces, reliable code, and the details that make technology feel good to use.</p>
-              <p className="last-intro-para">Always diving into new models, creating multi-agent workflows, automations, and AI-powered apps that keep working while the world sleeps. Conjures up side projects, from practical problem-solvers to playful experiments, and turns ideas into little realities. Exhibited artist, published writer, and community builder.</p>
+              <p>Always diving into new models, creating multi-agent workflows, automations, and AI-powered apps that keep working while the world sleeps. Conjures up side projects, from practical problem-solvers to playful experiments, and turns ideas into little realities. Exhibited artist, published writer, and community builder.</p>
             </div>
-            <div className="col-6 col-12-medium imp-medium">
-              <span className="image fit avatar-container">
-                <img className="avatar" src="/images/me.png" alt="Hayley Witherell" />
-              </span>
-            </div>
+            <img className="avatar" src="/images/me.png" alt="Hayley Witherell" />
           </div>
         </div>
       </section>
-      <Skills />
     </section>
   )
 }

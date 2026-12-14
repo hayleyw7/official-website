@@ -8,18 +8,10 @@ import {
   getNavInset,
 } from '../utils/scrollToSection.js'
 
-export default function SectionNav({ onContactNavigate }) {
+export default function SectionNav() {
   const [visible, setVisible] = useState(false)
   const [activeHref, setActiveHref] = useState('#about')
-  const onContactNavigateRef = useRef(onContactNavigate)
   const explicitSelectionRef = useRef(null)
-  const scrollDirectionRef = useRef('down')
-  const previousScrollYRef = useRef(0)
-  const wasAtPageBottomRef = useRef(false)
-
-  useEffect(() => {
-    onContactNavigateRef.current = onContactNavigate
-  }, [onContactNavigate])
 
   useEffect(() => {
     const header = document.querySelector('#header')
@@ -37,8 +29,8 @@ export default function SectionNav({ onContactNavigate }) {
       setVisible(bottom <= Math.ceil(navHeight) + 1)
     }
 
-    const updateActiveSection = (scrollDirection = 'down', justLeftPageBottom = false) => {
-      setActiveHref(getActiveSectionHref(scrollDirection, justLeftPageBottom))
+    const updateActiveSection = () => {
+      setActiveHref(getActiveSectionHref())
     }
 
     const updateNavHeight = () => {
@@ -54,16 +46,6 @@ export default function SectionNav({ onContactNavigate }) {
     const onScroll = () => {
       updateVisibility()
 
-      const currentScrollY = window.scrollY
-      const atPageBottom = currentScrollY + window.innerHeight
-        >= document.documentElement.scrollHeight - 2
-      const justLeftPageBottom = wasAtPageBottomRef.current && !atPageBottom
-      if (currentScrollY !== previousScrollYRef.current) {
-        scrollDirectionRef.current = currentScrollY < previousScrollYRef.current ? 'up' : 'down'
-        previousScrollYRef.current = currentScrollY
-      }
-      wasAtPageBottomRef.current = atPageBottom
-
       const explicitSelection = explicitSelectionRef.current
       if (explicitSelection) {
         if (!explicitSelection.settled) return
@@ -74,13 +56,10 @@ export default function SectionNav({ onContactNavigate }) {
         }
       }
 
-      updateActiveSection(scrollDirectionRef.current, justLeftPageBottom)
+      updateActiveSection()
     }
 
-    const onManualScrollIntent = (event) => {
-      if (event.type === 'wheel' && event.deltaY) {
-        scrollDirectionRef.current = event.deltaY < 0 ? 'up' : 'down'
-      }
+    const onManualScrollIntent = () => {
       explicitSelectionRef.current = null
     }
 
@@ -93,7 +72,6 @@ export default function SectionNav({ onContactNavigate }) {
       }
 
       scrollToSection(hash, { behavior: 'auto', updateHistory: false, focusTarget: true })
-      if (hash === '#connect') onContactNavigateRef.current?.()
       updateActiveSection()
     }
 
@@ -116,7 +94,6 @@ export default function SectionNav({ onContactNavigate }) {
       if (!hash) return
 
       scrollToSection(hash, { behavior: 'auto', updateHistory: false, focusTarget: true })
-      if (hash === '#connect') onContactNavigateRef.current?.()
       updateActiveSection()
     }
 
@@ -168,7 +145,6 @@ export default function SectionNav({ onContactNavigate }) {
       if (!selection || selection.href !== href) return
       explicitSelectionRef.current = { ...selection, settled: true, scrollY: window.scrollY }
       setActiveHref(href)
-      if (href === '#connect') onContactNavigateRef.current?.()
     }
 
     if ('onscrollend' in window) {

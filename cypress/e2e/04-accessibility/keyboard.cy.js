@@ -2,15 +2,6 @@ describe('keyboard accessibility', () => {
   beforeEach(() => cy.visitHome())
 
   it('reaches interactive elements in visual document order', () => {
-    const projectTitles = [
-      'Critterwave',
-      'Whimsy Grove',
-      'Limerickster',
-      'Affirming Access',
-      'Rancid Tomatillos',
-      'Decisionator',
-      'Frankesso',
-    ]
     const recognitionTitles = [
       'Volunteer of the Month',
       'Arrows Making an Impact',
@@ -19,11 +10,11 @@ describe('keyboard accessibility', () => {
       'Neurodiverse Hackers',
       'Sound Bytes',
       'Wikipedia: ND In Tech',
+      'Autistic Techie',
       'Wikipedia: CBN',
       'GEN Biotech News',
       'Seed to Sound',
       'The Rooster',
-      'Autistic Techie',
       'Neurodiversity In Tech',
       'Colorado Badged Network',
     ]
@@ -33,25 +24,22 @@ describe('keyboard accessibility', () => {
       'Impact',
       'Portfolio',
       'Orgs',
-      'Reviews',
       'Recognition',
-      'Connect',
-      ...projectTitles,
+      'Reviews',
+      'Explore Bunhouse Labs (opens in new tab)',
       'Neurodiversity In Tech',
       'Colorado Badged Network',
-      'View reviews on LinkedIn (opens in new tab)',
       ...recognitionTitles.slice(0, 12),
-      
-      'Email',
-      'Twitter profile (opens in new tab)',
-      'GitHub profile (opens in new tab)',
       'LinkedIn profile (opens in new tab)',
+      'GitHub profile (opens in new tab)',
+      'Send email',
+      'Twitter profile (opens in new tab)',
     ]
 
     cy.get('a[href]').then(($links) => {
       const actualOrder = [...$links].map((link) => (
-        link.getAttribute('aria-label')
-        || link.closest('article')?.querySelector('h4')?.innerText
+        link.closest('article')?.querySelector('h4')?.innerText
+        || link.getAttribute('aria-label')
         || link.textContent.trim()
       ))
       expect(actualOrder).to.deep.equal(expectedOrder)

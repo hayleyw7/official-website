@@ -24,6 +24,10 @@ export const recognitionGroups = [
   {
     title: 'Media & Publications',
     icon: 'fa-book',
+    subgroups: [
+      { title: 'Technology Industry', key: 'tech' },
+      { title: 'Cannabis Industry', key: 'operations' },
+    ],
     items: [
       {
         title: 'Turing Alumni Showcase',
@@ -62,6 +66,7 @@ export const recognitionGroups = [
       },
       {
         title: 'Wikipedia: CBN',
+        subgroup: 'operations',
         description: 'My role as co-founder',
         url: 'https://en.wikipedia.org/wiki/Colorado_Badged_Network',
         iconUrl: '/images/icons/wikipedia.ico',
@@ -69,6 +74,7 @@ export const recognitionGroups = [
       },
       {
         title: 'GEN Biotech News',
+        subgroup: 'operations',
         description: 'My quoted industry insight',
         url: 'https://www.genengnews.com/insights/medical-cannabi-poses-unique-testing-challenges/',
         iconUrl: '/images/icons/gen-biotech-news.png',
@@ -76,6 +82,7 @@ export const recognitionGroups = [
       },
       {
         title: 'Seed to Sound',
+        subgroup: 'operations',
         description: 'Building and running CBN',
         url: 'https://www.listennotes.com/podcasts/seed-to-sound/episode-2-colorado-badged-R6JEiGH-2SQ/',
         iconUrl: '/images/icons/seed-to-sound.jpg',
@@ -84,6 +91,7 @@ export const recognitionGroups = [
       },
       {
         title: 'The Rooster',
+        subgroup: 'operations',
         description: "CBN's impact on the industry",
         url: 'https://web.archive.org/web/20260307182938/https://therooster.com/articles/despite-the-rules-one-cannabis-industry-group-still-thrives-on-facebook/',
         iconUrl: '/images/icons/the-rooster.svg',

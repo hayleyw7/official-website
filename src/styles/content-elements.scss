@@ -36,6 +36,10 @@ header.major {
 	margin: 0 0 1em 0;
 }
 
+.main header.major {
+	text-align: left;
+}
+
 header.major:after {
 	background: v.$color-neutral-border;
 	content: '';
@@ -352,10 +356,22 @@ input[type="radio"] + label:before {
 	font-size: 4em;
 	line-height: 1em;
 }
+.card-with-icon {
+  --card-icon-size: 1.35rem;
+  --card-icon-gap: 0.55rem;
+}
+
 .card-title {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--card-icon-gap, 0.55rem);
+}
+
+.card-icon-slot {
+  display: inline-flex;
+  flex: 0 0 var(--card-icon-size);
+  inline-size: var(--card-icon-size);
+  block-size: var(--card-icon-size);
 }
 
 .entity-icon {
@@ -412,5 +428,3 @@ input[type="radio"] + label:before {
 }
 
 .heading-icon { font-size: 0.75em; }
-
-.connect-heading-icon { color: #9db1c0; }

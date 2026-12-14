@@ -1,21 +1,18 @@
-import { projectGroups } from '../data/projects.js'
-import RecognitionCard from './RecognitionCard.jsx'
+import ExternalLink from './ExternalLink.jsx'
 
 export default function Portfolio() {
   return (
     <section id="portfolio" className="main style1 special">
       <div className="container">
-        <header className="major"><h2>Project Portfolio</h2></header>
-        {projectGroups.map((group) => (
-          <section className="content-group" key={group.title}>
-            <h3 className="media-title">{group.title}</h3>
-            <div className="row gtr-150">
-              {group.items.map((item) => (
-                <RecognitionCard item={item} key={item.title} />
-              ))}
-            </div>
-          </section>
-        ))}
+        <header className="major"><h2>Portfolio</h2></header>
+        <article className="portfolio-studio" aria-labelledby="bunhouse-studio-title">
+          <img className="portfolio-studio-mark entity-icon" src="/images/bunhouse-logo.svg" alt="" />
+          <div className="portfolio-studio-copy">
+            <h3 id="bunhouse-studio-title" className="card-title">Bunhouse Labs</h3>
+            <p>My indie studio for games, <span className="portfolio-studio-phrase">toys, and tools.</span></p>
+          </div>
+          <ExternalLink url="https://bunhouselabs.com/" className="button" label="Explore Bunhouse Labs">Explore</ExternalLink>
+        </article>
       </div>
     </section>
   )

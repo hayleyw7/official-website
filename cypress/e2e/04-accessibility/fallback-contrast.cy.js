@@ -39,46 +39,25 @@ const assertReadableFallback = (element) => {
 
 const fallbacks = [
   {
-    section: 'portfolio',
-    title: 'Affirming Access',
-    initials: 'AA',
-    image: '/images/icons/affirming-access.png',
-    color: 'rgb(43, 43, 43)',
-  },
-  {
-    section: 'portfolio',
-    title: 'Decisionator',
-    initials: 'D',
-    image: '/images/decisionator-favicon.svg',
-    color: 'rgb(43, 43, 43)',
-  },
-  {
-    section: 'portfolio',
-    title: 'Frankesso',
-    initials: 'F',
-    image: '/images/frankesso-favicon.png',
-    color: 'rgb(43, 43, 43)',
-  },
-  {
     section: 'recognition',
     title: 'Autistic Techie',
     initials: 'AT',
     image: '/images/autistic-techie-brain.png',
-    color: 'rgb(255, 255, 255)',
+    color: 'rgb(43, 43, 43)',
   },
   {
     section: 'organizations',
     title: 'Neurodiversity In Tech',
     initials: 'ND',
     image: '/images/icons/nd-in-tech.ico',
-    color: 'rgb(255, 255, 255)',
+    color: 'rgb(43, 43, 43)',
   },
   {
     section: 'organizations',
     title: 'Colorado Badged Network',
     initials: 'CBN',
     image: '/images/cbn-leaf-circle-tight.png',
-    color: 'rgb(255, 255, 255)',
+    color: 'rgb(43, 43, 43)',
   },
 ]
 

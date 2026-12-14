@@ -6,7 +6,7 @@ export const organizations = [
     url: 'https://nd-in-tech.org/',
     iconUrl: '/images/icons/nd-in-tech.ico',
     iconFallback: 'ND',
-    label: 'Visit',
+    label: 'Website',
   },
   {
     title: 'Colorado Badged Network',
@@ -16,6 +16,6 @@ export const organizations = [
     iconUrl: '/images/cbn-leaf-circle-tight.png',
     iconFallback: 'CBN',
     roundLogo: true,
-    label: 'Visit',
+    label: 'Website',
   },
 ]

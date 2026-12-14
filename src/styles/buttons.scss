@@ -28,6 +28,8 @@ button,
 	font-size: 0.9em;
 	font-weight: 400;
 	height: 2.75em;
+	width: 152px;
+	max-width: 100%;
 	letter-spacing: 0.125em;
 	line-height: 1;
 	padding: 0 2em;
@@ -62,38 +64,6 @@ input[type="button"].icon:before,
 button.icon:before,
 .button.icon:before {
 	margin-right: 0.5em;
-}
-
-input[type="submit"].fit,
-input[type="reset"].fit,
-input[type="button"].fit,
-button.fit,
-.button.fit {
-	width: 100%;
-}
-
-input[type="submit"].small,
-input[type="reset"].small,
-input[type="button"].small,
-button.small,
-.button.small {
-	font-size: 0.7em;
-}
-
-input[type="submit"].large,
-input[type="reset"].large,
-input[type="button"].large,
-button.large,
-.button.large {
-	font-size: 1.25em;
-}
-
-input[type="submit"].wide,
-input[type="reset"].wide,
-input[type="button"].wide,
-button.wide,
-.button.wide {
-	min-width: 12em;
 }
 
 input[type="submit"].primary,

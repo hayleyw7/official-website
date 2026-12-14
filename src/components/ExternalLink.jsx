@@ -16,7 +16,7 @@ export default function ExternalLink({ url, className, children, label }) {
     <a
       href={url}
       className={className}
-      target="_blank"
+      target={opensInNewTab ? "_blank" : undefined}
       rel="noopener noreferrer"
       aria-label={getAccessibleLabel(url, label)}
     >

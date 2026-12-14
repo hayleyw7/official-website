@@ -1,4 +1,4 @@
-import { sections, skills } from '../../fixtures/contracts.js'
+import { sections } from '../../fixtures/contracts.js'
 
 describe('header and introduction content', () => {
   beforeEach(() => cy.visitHome())
@@ -17,21 +17,18 @@ describe('header and introduction content', () => {
 
   it('renders all introduction paragraphs without truncating their core claims', () => {
     cy.get('#profile p').should('have.length', 3)
-    cy.get('#profile').should('contain.text', 'Full-stack software engineer translating complex challenges into thoughtful, intuitive experiences.')
+    cy.get('#profile').should('contain.text', 'Usability-focused software engineer translating complex challenges into thoughtful, intuitive experiences.')
     cy.get('#profile').should('contain.text', 'untangles production bugs')
     cy.get('#profile').should('contain.text', 'multi-agent workflows')
   })
 
-  it('shows the concise professional heading', () => {
-    cy.get('#profile h2').should('have.text', 'Usability-Focused Engineering')
+  it('shows the About heading', () => {
+    cy.get('#profile h2').should('have.text', 'About')
   })
 
-  it('renders the exact skill set once and in its intended order', () => {
-    cy.get('#skills').should('have.attr', 'aria-label', 'Technical skills')
-    cy.get('.skill').should('have.length', skills.length)
-    cy.get('.skill').then(($skills) => {
-      expect([...$skills].map((element) => element.textContent)).to.deep.equal(skills)
-    })
+  it('keeps About focused on the profile without a separate skills strip', () => {
+    cy.get('#about > #profile').should('exist')
+    cy.get('#skills').should('not.exist')
   })
 
   it('gives the portrait a useful text alternative', () => {

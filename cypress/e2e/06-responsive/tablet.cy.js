@@ -11,83 +11,26 @@ describe('tablet layout', () => {
     cy.get('#section-nav').should('be.visible')
   }
 
-  it('stacks medium breakpoint columns and centers the portrait', () => {
-    cy.get('.main-content-container').then(($column) => {
-      expect($column[0].getBoundingClientRect().width).to.equal(
-        $column[0].parentElement.getBoundingClientRect().width,
-      )
-    })
-    cy.get('.imp-medium').then(($column) => {
-      expect($column[0].getBoundingClientRect().width).to.equal(
-        $column[0].parentElement.getBoundingClientRect().width,
-      )
-    })
-    cy.get('.avatar-container').should('have.css', 'justify-content', 'center')
-    cy.get('img.avatar').should(($avatar) => {
-      const bounds = $avatar[0].getBoundingClientRect()
-      const heading = $avatar[0].closest('#profile').querySelector('h2').getBoundingClientRect()
-      const avatarCenter = bounds.left + bounds.width / 2
-      const headingCenter = heading.left + heading.width / 2
-      expect(avatarCenter).to.be.closeTo(headingCenter, 2)
-      expect(bounds.width).to.be.closeTo(bounds.height, 1)
-      expect(getComputedStyle($avatar[0]).borderRadius).to.equal('50%')
-    })
-  })
-
-  it('centers the portrait just below the medium breakpoint', () => {
-    cy.viewport(767, 1024)
-    cy.visitHome()
-    cy.get('img.avatar').should(($avatar) => {
-      const bounds = $avatar[0].getBoundingClientRect()
-      const heading = $avatar[0].closest('#profile').querySelector('h2').getBoundingClientRect()
-      const avatarCenter = bounds.left + bounds.width / 2
-      const headingCenter = heading.left + heading.width / 2
-      expect(avatarCenter).to.be.closeTo(headingCenter, 2)
-    })
-  })
-
-  it('lays out impact icons in two balanced rows of three above the copy', () => {
-    cy.get('.major-icons-container').then(($iconsColumn) => {
-      const icons = $iconsColumn[0].getBoundingClientRect()
-      const copy = $iconsColumn[0].nextElementSibling.getBoundingClientRect()
-      expect(icons.width).to.be.closeTo($iconsColumn[0].parentElement.getBoundingClientRect().width, 2)
-      expect(icons.top).to.be.lessThan(copy.top)
-    })
-    cy.get('#impact ul.major-icons li').then(($icons) => {
-      const rows = [...$icons].map((icon) => Math.round(icon.getBoundingClientRect().top))
-      expect(new Set(rows.slice(0, 3)).size).to.equal(1)
-      expect(new Set(rows.slice(3)).size).to.equal(1)
-      expect(rows[3]).to.be.greaterThan(rows[0])
-    })
-  })
-
-  it('keeps impact icons in one row at the narrow two-column breakpoint', () => {
-    cy.viewport(851, 1024)
-    cy.visitHome()
-    cy.get('#impact ul.major-icons li').then(($icons) => {
-      const rows = [...$icons].map((icon) => Math.round(icon.getBoundingClientRect().top))
-      expect(new Set(rows).size).to.equal(1)
-    })
-  })
-
-  it('keeps tablet impact icons centered inside the content column', () => {
-    cy.viewport(792, 1024)
-    cy.visitHome()
-    cy.get('#impact ul.major-icons').then(($icons) => {
-      const bounds = $icons[0].getBoundingClientRect()
-      const first = $icons[0].querySelector('li').getBoundingClientRect()
-      const last = $icons[0].querySelector('li:last-child').getBoundingClientRect()
-      expect(first.left).to.be.greaterThan(bounds.left)
-      expect(last.right).to.be.lessThan(bounds.right)
-    })
-  })
-
-  it('centers the Impact icon grid at the 855px transition', () => {
-    cy.viewport(855, 800)
-    cy.get('#impact .major-icons-container').then(($container) => {
-      cy.wrap($container).find('ul.major-icons').should(($icons) => {
-        expect(getComputedStyle($icons[0]).transform).to.equal('none')
+  it('stacks the portrait below the copy when About drops to one column', () => {
+    for (const width of [767, 540, 320]) {
+      cy.viewport(width, 900)
+      cy.get('#profile .profile-layout').should(([$layout]) => {
+        const copy = $layout.querySelector('.profile-copy').getBoundingClientRect()
+        const photo = $layout.querySelector('.avatar').getBoundingClientRect()
+        expect(photo.top).to.be.greaterThan(copy.bottom)
+        expect(photo.left + photo.width / 2).to.be.closeTo(copy.left + copy.width / 2, 2)
+        expect(getComputedStyle($layout.querySelector('p')).fontSize).to.equal('18px')
       })
+      cy.assertNoHorizontalOverflow()
+    }
+  })
+
+  it('keeps the three Impact headings and icons in one column', () => {
+    cy.get('#impact .impact-item h3').should('have.length', 3).then(($headings) => {
+      const bounds = [...$headings].map((heading) => heading.getBoundingClientRect())
+      expect(bounds[0].left).to.be.closeTo(bounds[1].left, 1)
+      expect(bounds[1].left).to.be.closeTo(bounds[2].left, 1)
+      expect(bounds[2].top).to.be.greaterThan(bounds[1].top)
     })
   })
 
@@ -107,7 +50,7 @@ describe('tablet layout', () => {
     })
   })
 
-  it('centers medium-width second-row navigation links between top-row centers', () => {
+  it('aligns the two rows of medium-width navigation links', () => {
     cy.viewport(600, 900)
     cy.visitHome()
     cy.get('#section-nav li a').then(($links) => {
@@ -115,70 +58,33 @@ describe('tablet layout', () => {
         const bounds = link.getBoundingClientRect()
         return (bounds.left + bounds.right) / 2
       })
-      expect(centers[4]).to.be.closeTo((centers[0] + centers[1]) / 2, 2)
-      expect(centers[5]).to.be.closeTo((centers[1] + centers[2]) / 2, 2)
-      expect(centers[6]).to.be.closeTo((centers[2] + centers[3]) / 2, 2)
+      expect(centers).to.have.length(6)
+      for (let i = 0; i < 3; i += 1) expect(centers[i + 3]).to.be.closeTo(centers[i], 2)
     })
   })
 
   it('keeps organization actions at the shared desktop width', () => {
     cy.viewport(1024, 900)
     cy.visitHome()
-    cy.get('#portfolio .button, #recognition .button, #organizations .button').each(($button) => {
-      expect($button[0].getBoundingClientRect().width).to.be.closeTo(136, 1)
+    cy.get('#recognition .button, #organizations .button').each(($button) => {
+      expect($button[0].getBoundingClientRect().width).to.be.closeTo(152, 1)
     })
   })
 
-  it('renders Media and Organization actions at equal fixed widths', () => {
-    cy.viewport(1024, 900)
-    cy.visitHome()
-    cy.get('#portfolio .button').first().then(($portfolioButton) => {
-      cy.get('#organizations .button').first().should(($organizationButton) => {
-        expect($organizationButton[0].getBoundingClientRect().width)
-          .to.equal($portfolioButton[0].getBoundingClientRect().width)
+  it('gives Embark and every card action the same width', () => {
+    const selector = '.button'
+    for (const width of [1024, 802, 390, 320]) {
+      cy.viewport(width, 844)
+      cy.get(selector).should(($buttons) => {
+        const standard = $buttons[0].getBoundingClientRect()
+        expect(standard.width).to.be.closeTo(152, 1)
+        for (const button of $buttons) {
+          const bounds = button.getBoundingClientRect()
+          expect(bounds.width).to.be.closeTo(standard.width, 1)
+        }
       })
-    })
-
-    cy.viewport(390, 844)
-    cy.get('#portfolio .button').first().then(($portfolioButton) => {
-      cy.get('#organizations .button').first().should(($organizationButton) => {
-        const portfolioBounds = $portfolioButton[0].getBoundingClientRect()
-        const organizationBounds = $organizationButton[0].getBoundingClientRect()
-        expect(organizationBounds.width).to.be.closeTo(portfolioBounds.width, 1)
-        expect(portfolioBounds.width)
-          .to.be.closeTo($portfolioButton[0].closest('li').getBoundingClientRect().width, 1)
-        expect(organizationBounds.width)
-          .to.be.closeTo($organizationButton[0].closest('li').getBoundingClientRect().width, 1)
-      })
-    })
-  })
-
-  it('renders all desktop action buttons at the shared 136px width', () => {
-    cy.viewport(1024, 900)
-    cy.visitHome()
-    const actionSelector = '#portfolio .content-group .button, #recognition .content-group .button, #organizations .button, #connect .connect-action .button'
-    cy.get(actionSelector).each(($button) => {
-      expect($button[0].getBoundingClientRect().width).to.be.closeTo(136, 1)
-    })
-    cy.get('#reviews .reviews-source .button').should(($button) => {
-      expect($button[0].getBoundingClientRect().width).not.to.be.closeTo(136, 1)
-    })
-    cy.viewport(802, 900)
-    cy.visitHome()
-    cy.get(actionSelector).each(($button) => {
-      expect($button[0].getBoundingClientRect().width).to.be.closeTo(136, 1)
-    })
-  })
-
-  it('keeps the skills outline compact', () => {
-    cy.get('.skill-col').should(($skills) => {
-      const style = getComputedStyle($skills[0])
-      expect(Number.parseFloat(style.paddingTop)).to.be.lessThan(8)
-      expect(Number.parseFloat(style.paddingBottom)).to.be.lessThan(8)
-    })
-    cy.get('.skill').each(($skill) => {
-      expect(Number.parseFloat(getComputedStyle($skill[0]).marginTop)).to.equal(0)
-    })
+      cy.assertNoHorizontalOverflow()
+    }
   })
 
   it('keeps recognition actions and copy visible', () => {
@@ -242,10 +148,8 @@ describe('tablet layout', () => {
       },
     })
 
-    revealSectionNav()
-    cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
-    cy.get('#connect').should('be.visible')
-    cy.get('#connect a[href^="mailto:"]').should('be.visible')
+    cy.get('#contact').scrollIntoView()
+    cy.get('#contact a[href^="mailto:"]').should('be.visible')
     cy.assertNoHorizontalOverflow()
 
     cy.then(() => Cypress.automation('remote:debugger:protocol', {
@@ -256,7 +160,7 @@ describe('tablet layout', () => {
 
   it('has no horizontal page overflow', () => cy.assertNoHorizontalOverflow())
 
-  it('switches to four links then three links below the mobile breakpoint', () => {
+  it('switches to two rows of three links below the mobile breakpoint', () => {
     cy.viewport(851, 800)
     cy.visitHome()
     revealSectionNav()
@@ -268,9 +172,9 @@ describe('tablet layout', () => {
     cy.viewport(850, 800)
     cy.get('#section-nav li').then(($items) => {
       const rows = [...$items].map((item) => item.getBoundingClientRect().top)
-      expect(new Set(rows.slice(0, 4)).size).to.equal(1)
-      expect(new Set(rows.slice(4)).size).to.equal(1)
-      expect(rows[4]).to.be.greaterThan(rows[0])
+      expect(new Set(rows.slice(0, 3)).size).to.equal(1)
+      expect(new Set(rows.slice(3)).size).to.equal(1)
+      expect(rows[3]).to.be.greaterThan(rows[0])
     })
     cy.assertNoHorizontalOverflow()
   })

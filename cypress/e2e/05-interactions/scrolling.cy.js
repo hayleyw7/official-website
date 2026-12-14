@@ -158,41 +158,6 @@ describe('scroll behavior', () => {
     })
   })
 
-  ;[['desktop', 1280, 844], ['mobile', 390, 844]].forEach(([label, width, height]) => {
-    it(`plays the Connect arrival animation on the first click from page bottom (${label})`, () => {
-      cy.viewport(width, height)
-      cy.visit('/#recognition')
-      cy.get('#section-nav').should('be.visible')
-      cy.scrollTo('bottom')
-      cy.location('hash').should('eq', '#recognition')
-      cy.get('#connect').then(($connect) => {
-        const beforeHeight = $connect.outerHeight()
-        cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
-        cy.get('#connect .contact-arrival').should('exist')
-        cy.get('#connect').should(($updatedConnect) => {
-          expect($updatedConnect.outerHeight()).to.equal(beforeHeight)
-        })
-      })
-    })
-  })
-
-  it('replays the Connect arrival animation on repeated clicks from page bottom', () => {
-    cy.viewport(390, 844)
-    cy.visit('/#recognition')
-    cy.get('#section-nav').should('be.visible')
-    cy.scrollTo('bottom')
-    cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
-    cy.get('#connect .contact-arrival').should('exist')
-    cy.get('#connect').then(($connect) => {
-      const beforeHeight = $connect.outerHeight()
-      cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
-      cy.get('#connect .contact-arrival').should('exist')
-      cy.get('#connect').should(($updatedConnect) => {
-        expect($updatedConnect.outerHeight()).to.equal(beforeHeight)
-      })
-    })
-  })
-
   it('clears a refreshed Impact fragment and returns to the top', () => {
     cy.visit('/#impact')
     cy.reload()
@@ -240,7 +205,8 @@ describe('scroll behavior', () => {
     cy.window().then((win) => {
       const organizations = win.document.querySelector('#organizations')
       win.dispatchEvent(new WheelEvent('wheel', { deltaY: -100 }))
-      win.scrollTo(0, organizations.offsetTop - win.innerHeight / 2)
+      const nav = win.document.querySelector('#section-nav')
+      win.scrollTo(0, organizations.offsetTop - nav.getBoundingClientRect().height - 24)
     })
     cy.get('#section-nav a[href="#portfolio"]').should('have.attr', 'aria-current', 'page')
     cy.get('#section-nav a[href="#organizations"]').should('not.have.attr', 'aria-current')
@@ -300,7 +266,7 @@ describe('scroll behavior', () => {
     cy.get('#section-nav a[href="#organizations"]').should('not.have.attr', 'aria-current')
   })
 
-  it('keeps explicit Organizations and Connect selections while allowing later scroll updates', () => {
+  it('keeps explicit Organizations and Reviews selections while allowing later scroll updates', () => {
     cy.viewport(390, 844)
     cy.visit('/')
     cy.get('#header').then(($header) => {
@@ -311,15 +277,15 @@ describe('scroll behavior', () => {
     cy.get('#section-nav a[href="#organizations"]').click({ scrollBehavior: false })
     cy.get('#section-nav a[href="#organizations"]').should('have.attr', 'aria-current', 'page')
     cy.get('#section-nav a[aria-current="page"]').should('have.length', 1)
-    cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
-    cy.get('#section-nav a[href="#connect"]').should('have.attr', 'aria-current', 'page')
+    cy.get('#section-nav a[href="#reviews"]').click({ scrollBehavior: false })
+    cy.get('#section-nav a[href="#reviews"]').should('have.attr', 'aria-current', 'page')
     cy.get('#section-nav a[aria-current="page"]').should('have.length', 1)
 
     cy.window().then((win) => {
       win.dispatchEvent(new Event('wheel'))
       win.scrollTo(0, win.document.documentElement.scrollHeight)
     })
-    cy.get('#section-nav a[href="#connect"]').should('have.attr', 'aria-current', 'page')
+    cy.get('#section-nav a[href="#reviews"]').should('have.attr', 'aria-current', 'page')
     cy.get('#section-nav a[aria-current="page"]').should('have.length', 1)
 
   })
@@ -340,7 +306,7 @@ describe('scroll behavior', () => {
       cy.window().then((win) => win.scrollTo(0, win.document.documentElement.scrollHeight))
       cy.get('#section-nav a[href="#organizations"]').click({ scrollBehavior: false })
       cy.get('#section-nav a[href="#organizations"]').should('have.attr', 'aria-current', 'page')
-      cy.get('#section-nav a[href="#connect"]').should('not.have.attr', 'aria-current')
+      cy.get('#section-nav a[href="#reviews"]').should('not.have.attr', 'aria-current')
 
       cy.window().then((win) => {
         win.dispatchEvent(new Event('wheel'))
@@ -376,15 +342,6 @@ describe('scroll behavior', () => {
       .and('have.css', 'font-weight', '600')
       .and('have.css', 'font-weight', '600')
     cy.get('#section-nav a[href="#portfolio"]').should('not.have.attr', 'aria-current')
-  })
-
-  it('navigates to Connect and reveals the email action', () => {
-    cy.window().then((win) => {
-      win.scrollTo(0, win.innerHeight)
-    })
-    cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
-    cy.location('hash').should('eq', '#connect')
-    cy.get('#connect a[href^="mailto:"]').should('be.visible')
   })
 
   it('aligns each section color boundary with the navbar bottom', () => {
@@ -463,16 +420,16 @@ describe('scroll behavior', () => {
     cy.get('#section-nav').should('be.visible')
   })
 
-  it('restores the previous section when backing out of Contact after a resize', () => {
+  it('restores the previous section when backing out of Reviews after a resize', () => {
     cy.get('#header').then(($header) => {
       cy.window().then((win) => win.scrollTo(0, $header.outerHeight()))
     })
     cy.get('#section-nav a[href="#portfolio"]').click({ scrollBehavior: false })
     cy.location('hash').should('eq', '#portfolio')
 
-    cy.get('#section-nav a[href="#connect"]').click({ scrollBehavior: false })
-    cy.location('hash').should('eq', '#connect')
-    cy.get('#connect a[href^="mailto:"]').should('be.visible')
+    cy.get('#section-nav a[href="#reviews"]').click({ scrollBehavior: false })
+    cy.location('hash').should('eq', '#reviews')
+    cy.get('#reviews h2').should('be.visible')
 
     cy.viewport(390, 844)
     cy.go('back')

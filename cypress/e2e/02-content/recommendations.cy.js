@@ -1,4 +1,4 @@
-import { recommendations, recommendationsUrl } from '../../fixtures/contracts.js'
+import { recommendations } from '../../fixtures/contracts.js'
 
 const recommendationCount = Object.values(recommendations).flat().length
 
@@ -28,12 +28,35 @@ describe('reviews content', () => {
     cy.get('#reviews blockquote').should('not.exist')
   })
 
-  it('links to the LinkedIn recommendations page from the section header', () => {
-    cy.get('#reviews .reviews-source .button')
+  it('uses the Impact palette on featured punctuation while keeping the copy slate', () => {
+    cy.get('#reviews .reviews-column-left .review-quote-mark')
+      .should('have.css', 'color', 'rgb(187, 181, 225)')
+    cy.get('#reviews .reviews-column-right .review-quote-mark')
+      .should('have.css', 'color', 'rgb(183, 216, 222)')
+    cy.get('#reviews .review-quote-close').should('have.length', 2)
+      .each(($mark) => {
+        cy.wrap($mark).should('have.css', 'color', 'rgb(246, 170, 164)')
+        const mark = $mark[0]
+        const style = getComputedStyle(mark)
+        expect(parseFloat(style.marginInlineStart)).to.be.closeTo(2, 0.5)
+        expect(mark.previousSibling.textContent).not.to.match(/\s$/)
+      })
+    cy.get('#reviews .review-quote-featured').each(($quote) => {
+      cy.wrap($quote).should('have.css', 'color', 'rgb(67, 82, 93)')
+    })
+  })
+
+  it('ends the Senior Software Engineer quote at very quickly', () => {
+    cy.contains('#reviews .review-quote', 'Hayley is an excellent developer')
+      .invoke('text').should('match', /very quickly[.]["”] — Senior Software Engineer$/)
+  })
+
+  it('keeps LinkedIn in the footer without a duplicate link in Reviews', () => {
+    cy.viewport(320, 800)
+    cy.assertNoHorizontalOverflow()
+    cy.get('#reviews a').should('not.exist')
+    cy.get('#contact a[aria-label="LinkedIn profile (opens in new tab)"]')
       .should('have.length', 1)
-      .and('have.attr', 'href', recommendationsUrl)
-      .and('have.attr', 'aria-label', 'View reviews on LinkedIn (opens in new tab)')
-      .and('contain.text', 'View on LinkedIn')
       .assertExternalLinkIsSafe()
   })
 })

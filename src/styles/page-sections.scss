@@ -6,112 +6,14 @@
 	padding: var(--section-padding-y) var(--section-padding-x);
 }
 
-#profile.main {
-	padding-bottom: var(--section-internal-gap);
-}
-
-#skills.main {
-	min-height: auto;
-	padding-top: 0;
-}
-
 .main.style1 {
 	background: v.$color-white;
 }
 
-.main.style2 {
-	background-color: v.$color-slate;
-	color: v.$color-white-75;
-}
-
-.main.style2 .entity-icon-fallback {
-	color: v.$color-white;
-}
-
-.main.style2 a {
-	border-bottom-color: v.$color-white-50;
-}
-
-.main.style2 a:hover {
-	color: #ffffff;
-}
-
-.main.style2 h1, .main.style2 h2, .main.style2 h3, .main.style2 h4, .main.style2 h5, .main.style2 h6, .main.style2 strong, .main.style2 b {
-	color: #ffffff;
-}
-
-.main.style2 .media-title,
-.main.style2 article h4 {
-	color: #ffffff;
-}
-
-.main.style2 header p {
-	color: #ffffff;
-}
-
-.main.style2 header.major:after {
-	background: #ffffff;
-}
-
-.main.style2 input[type="submit"],
-.main.style2 input[type="reset"],
-.main.style2 input[type="button"],
-.main.style2 button,
-.main.style2 .button {
-	box-shadow: inset 0 0 0 1px #9db1c0;
-	color: #c5d3de;
-}
-
-.main.style2 input[type="submit"]:hover,
-.main.style2 input[type="reset"]:hover,
-.main.style2 input[type="button"]:hover,
-.main.style2 button:hover,
-.main.style2 .button:hover {
-	background-color: #9db1c0;
-	color: v.$color-slate;
-}
-
-.main.style2 input[type="submit"]:active,
-.main.style2 input[type="reset"]:active,
-.main.style2 input[type="button"]:active,
-.main.style2 button:active,
-.main.style2 .button:active {
-	background-color: v.$color-white-25;
-}
-
-.main.style2 input[type="submit"].primary,
-.main.style2 input[type="reset"].primary,
-.main.style2 input[type="button"].primary,
-.main.style2 button.primary,
-.main.style2 .button.primary {
-	background-color: #ffffff;
-	box-shadow: inset 0 0 0 1px #ffffff;
-	color: #333;
-}
-
-.main.style2 input[type="submit"].primary:hover,
-.main.style2 input[type="reset"].primary:hover,
-.main.style2 input[type="button"].primary:hover,
-.main.style2 button.primary:hover,
-.main.style2 .button.primary:hover {
-	background-color: v.$color-white-12;
-	color: #ffffff;
-}
-
-.main.style2 input[type="submit"].primary:active,
-.main.style2 input[type="reset"].primary:active,
-.main.style2 input[type="button"].primary:active,
-.main.style2 button.primary:active,
-.main.style2 .button.primary:active {
-	background-color: v.$color-white-25;
-}
-
-.main.style2 ul.major-icons li .icon {
-	border-color: v.$color-surface;
-}
-
-.main.style2 .icon.major {
-	color: #ffffff;
+#impact.main,
+#organizations.main,
+#reviews.main {
+	background: v.$color-surface;
 }
 
 #about {
@@ -120,8 +22,47 @@
 	justify-content: center;
 }
 
-#skills {
-	min-height: auto;
+/* About uses one layout change, rather than the shared card grid breakpoints. */
+#about {
+	--section-padding-y: clamp(2rem, 4vw, 3rem);
+}
+
+.profile-layout {
+	display: grid;
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.profile-copy {
+	min-inline-size: 0;
+}
+
+#profile p {
+	font-size: 1.125rem;
+}
+
+#profile p:last-child {
+	margin-bottom: 0.2rem;
+}
+
+#profile .avatar {
+	justify-self: center;
+	display: block;
+	inline-size: min(100%, 13rem);
+	aspect-ratio: 1;
+	border: 3px solid v.$color-surface;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+@media screen and (min-width: 48rem) {
+	.profile-layout {
+		grid-template-columns: minmax(0, 1fr) min(36%, 23rem);
+	}
+
+	#profile .avatar {
+		inline-size: 100%;
+	}
 }
 
 #about,
@@ -222,10 +163,6 @@
 #header button.primary:active,
 #header .button.primary:active {
 	background-color: v.$color-white-25;
-}
-
-#header ul.major-icons li .icon {
-	border-color: #ffffff;
 }
 
 #header .icon.major {
@@ -425,127 +362,12 @@ body.is-preload #header:after {
 	background-color: v.$color-white-25;
 }
 
-.footer-text {
-	font-weight: bold;
-	margin-bottom: 20px;
-	display: inline-block;
-	position: relative;
-	cursor: default;
-	transition: color 0.6s;
-}
-
-.footer-text::after {
-	content: '';
-	position: absolute;
-	left: 50%;
-	bottom: -0.2em;
-	width: 0;
-	height: 1px;
-	background: currentColor;
-	opacity: 0.5;
-	transition: width 0.6s ease, left 0.6s ease, opacity 0.6s ease;
-}
-
-.footer-text:hover {
-	color: #ffffff;
-}
-
-.footer-text:hover::after {
-	left: 0;
-	width: 100%;
-	opacity: 1;
-}
-
-.footer-text:hover + .icons li {
-	animation: contact-icon-wiggle v.$duration-contact-step ease-in-out both;
-}
-
-.footer-text:hover + .icons li:nth-child(2) {
-	animation-delay: calc(v.$duration-contact-step * 0.33);
-}
-
-.footer-text:hover + .icons li:nth-child(3) {
-	animation-delay: calc(v.$duration-contact-step * 0.66);
-}
-
-.footer-text:hover + .icons li:nth-child(4) {
-	animation-delay: v.$duration-contact-step;
-}
-
-#contact ul.major-icons li .icon {
-	border-color: #ffffff;
-}
-
 #contact .icon.major {
 	color: #ffffff;
 }
 
 #contact .icons {
 	margin: 0;
-}
-
-#contact .icons.contact-arrival li {
-	animation: contact-icon-wiggle v.$duration-contact-step ease-in-out both;
-	transform-origin: center bottom;
-}
-
-#contact .icons.contact-arrival li:nth-child(2) {
-	animation-delay: v.$duration-contact-step;
-}
-
-#contact .icons.contact-arrival li:nth-child(3) {
-	animation-delay: v.$duration-contact-step * 2;
-}
-
-#contact .icons.contact-arrival li:nth-child(4) {
-	animation-delay: v.$duration-contact-step * 3;
-}
-
-#connect .connect-action .button {
-	/* Keep clipping and the inline-block baseline stable before and during replay. */
-	overflow: hidden;
-	position: relative;
-	isolation: isolate;
-	vertical-align: top;
-}
-
-#connect .connect-action .contact-arrival {
-	animation: none;
-}
-
-#connect .connect-action .contact-arrival::after {
-	animation: connect-email-sweep 2000ms ease-out both;
-	background: linear-gradient(45deg, transparent 25%, rgba(197, 211, 222, 0.5) 50%, transparent 75%);
-	background-position: 100% 0%;
-	background-size: 300% 300%;
-	content: '';
-	inset: 1px;
-	pointer-events: none;
-	position: absolute;
-	z-index: 0;
-}
-
-@media screen and (max-width: v.$breakpoint-small) {
-	#connect .connect-action .contact-arrival::after {
-		animation-duration: 4000ms;
-	}
-}
-
-#connect .connect-action .contact-arrival .email-label {
-	position: relative;
-	z-index: 1;
-}
-
-@keyframes connect-email-sweep {
-	0% { background-position: 100% 0%; opacity: 1; }
-	85% { background-position: 0% 100%; opacity: 1; }
-	100% { background-position: 0% 100%; opacity: 0; }
-}
-
-@keyframes contact-icon-wiggle {
-	0%, 100% { transform: rotate(0deg); }
-	30% { transform: rotate(10deg); }
-	65% { transform: rotate(-3deg); }
 }
 
 #contact .copyright {

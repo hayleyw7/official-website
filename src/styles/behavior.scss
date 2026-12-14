@@ -5,15 +5,10 @@ html {
   --section-nav-height: 3.25rem;
   --section-padding-y: 4em;
   --section-padding-x: 0;
-  --section-internal-gap: 1.25em;
 }
 
 .content-group + .content-group {
   margin-top: 1.75rem;
-}
-
-#impact h2 .mobile-line-break {
-  white-space: nowrap;
 }
 
 .tagline-prefix,
@@ -22,12 +17,6 @@ html {
 }
 
 .tagline {
-  white-space: nowrap;
-}
-
-.intro-title-prefix,
-.intro-title-role {
-  display: inline-block;
   white-space: nowrap;
 }
 

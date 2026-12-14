@@ -7,7 +7,7 @@ export default function Footer() {
       <ul
         className="icons"
       >
-        {socialLinks.filter((link) => link.label !== 'Email').map((link) => (
+        {socialLinks.map((link) => (
           <li key={link.label}>
             <ExternalLink
               url={link.url}

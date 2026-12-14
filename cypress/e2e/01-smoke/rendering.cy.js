@@ -25,9 +25,8 @@ describe('initial rendering', () => {
         'impact',
         'portfolio',
         'organizations',
-        'reviews',
         'recognition',
-        'connect',
+        'reviews',
       ])
     })
   })

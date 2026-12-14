@@ -10,7 +10,7 @@ viewports.forEach(({ name, width, height }) => {
       cy.visitHome()
     })
 
-    ;['portfolio', 'recognition', 'organizations'].forEach((section) => {
+    ;['recognition', 'organizations'].forEach((section) => {
       it(`matches the button radius for square logos in ${section}`, () => {
         cy.get(`#${section} .button`).first().invoke('css', 'border-radius').then((radius) => {
           expect(radius).to.equal('4px')

@@ -12,12 +12,14 @@ describe('external links', () => {
   it('renders the community organization website actions', () => {
     cy.contains('#organizations article h4', 'Neurodiversity In Tech')
       .closest('article').find('a.button')
-      .should('contain.text', 'Visit')
+      .should('have.text', 'Website')
       .should('have.attr', 'href', 'https://nd-in-tech.org/')
+      .and('have.attr', 'aria-label', 'Website: Neurodiversity In Tech (opens in new tab)')
     cy.contains('#organizations article h4', 'Colorado Badged Network')
       .closest('article').find('a.button')
-      .should('contain.text', 'Visit')
+      .should('have.text', 'Website')
       .should('have.attr', 'href', 'https://www.coloradobadgednetwork.com/')
+      .and('have.attr', 'aria-label', 'Website: Colorado Badged Network (opens in new tab)')
   })
 
   it('stages the pending NDIT Wikipedia action only in Media & Publications', () => {
@@ -32,7 +34,7 @@ describe('external links', () => {
     cy.contains('#organizations article h4', 'Neurodiversity In Tech')
       .closest('article').find('a.button')
       .should('have.length', 1)
-      .and('contain.text', 'Visit')
+      .and('have.text', 'Website')
       .and('have.attr', 'href', 'https://nd-in-tech.org/')
   })
 
@@ -53,9 +55,13 @@ describe('external links', () => {
     })
   })
 
-  it('uses secure absolute destinations for every project action', () => {
-    cy.get('#portfolio .content-group a').should('have.length', 7).each(($link) => {
-      cy.wrap($link).assertExternalLinkIsSafe()
+  it('uses a secure destination for the studio link', () => {
+    cy.get('#portfolio a').should('have.length', 1).assertExternalLinkIsSafe()
+  })
+
+  it('puts work and contact links before Twitter in the footer', () => {
+    cy.get('#contact .icons a .label').then(($labels) => {
+      expect([...$labels].map((label) => label.textContent)).to.deep.equal(['LinkedIn', 'GitHub', 'Email', 'Twitter'])
     })
   })
 
@@ -68,10 +74,7 @@ describe('external links', () => {
     })
   })
 
-  it('uses the deployed Decisionator URL and current Neurodiverse Hackers article', () => {
-    cy.contains('#portfolio article h4', 'Decisionator').closest('article').find('a.button')
-      .should('have.attr', 'href', 'https://decisionator.surge.sh/')
-
+  it('uses the current Neurodiverse Hackers article', () => {
     cy.contains('#recognition article h4', 'Neurodiverse Hackers').closest('article').find('a.button')
       .should(
         'have.attr',

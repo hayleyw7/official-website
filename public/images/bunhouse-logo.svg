@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="158 20 870 1200" role="img" aria-label="Bunhouse Labs bunny-house mark">
+  <g fill="none" stroke="#141414" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+    <path id="ear" d="M422 529C323 399 248 244 297 62C426 135 489 305 487 477"/>
+    <use href="#ear" transform="translate(1186 0) scale(-1 1)"/>
+    <path d="M196 750L593 400L990 750"/>
+    <path d="M264 698L311 1153Q314 1182 342 1182H515V1006A78 78 0 0 1 671 1006V1182H844Q872 1182 875 1153L922 698"/>
+  </g>
+  <g fill="#141414">
+    <path d="M196 769H264V709ZM990 769H922V709Z"/>
+    <path d="M833 603V525Q833 515 843 515H903Q913 515 913 525V673Z"/>
+    <g id="window">
+      <path d="M383 776C383 735 403 703 436 697V787H383Z"/>
+      <path d="M456 697C489 703 509 735 509 776V787H456Z"/>
+      <path d="M383 807H436V874H383ZM456 807H509V874H456Z"/>
+    </g>
+    <use href="#window" x="294"/>
+  </g>
+</svg>
