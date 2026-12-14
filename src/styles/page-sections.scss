@@ -137,6 +137,8 @@
 /* Header */
 
 #header {
+	min-height: 100vh;
+	align-content: center;
 	padding: 9em 0 9em 0;
 	background-color: #bfbcdc;
 	color: v.$color-white-75;
