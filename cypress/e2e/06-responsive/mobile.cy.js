@@ -136,8 +136,9 @@ describe('mobile and narrow layout', () => {
         })
       })
 
-      it('keeps each Impact icon next to its heading without overflow', () => {
+      it('centers each Impact icon beside its heading without overflow', () => {
         cy.get('#impact .impact-item h3').should('have.length', 3).each(($heading) => {
+          cy.wrap($heading).should('have.css', 'align-items', 'center')
           cy.wrap($heading).find('.impact-icon').should('be.visible')
           expect($heading[0].getBoundingClientRect().right).to.be.at.most(width)
         })
