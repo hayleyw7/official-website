@@ -34,7 +34,7 @@ export const projectGroups = [
       {
         title: 'Limerickster',
         description: 'Need to create a limerick? Have AI do it!',
-        url: 'https://hayleyw7-limerickster.hf.space/',
+        url: 'https://bunhouselabs-limerickster.hf.space/',
         iconUrl: '/images/icons/limerickster.ico',
         label: 'Write',
       },
