@@ -1,6 +1,3 @@
-export const recommendationsUrl =
-  'https://www.linkedin.com/in/hayleywitherell/details/recommendations/'
-
 export const recommendationGroups = [
   {
     title: 'Autotroph',
@@ -41,7 +38,7 @@ export const recommendationGroups = [
         title: 'DevOps Engineer',
       },
       {
-        quote: 'Hayley is an excellent developer with a keen eye for design and was able to improve our codebase very quickly, especially our JavaScript.',
+        quote: 'Hayley is an excellent developer with a keen eye for design and was able to improve our codebase very quickly.',
         title: 'Senior Software Engineer',
       },
     ],

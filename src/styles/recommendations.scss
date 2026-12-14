@@ -1,3 +1,5 @@
+@use "variables" as v;
+
 #reviews .content-group article {
   text-align: left;
 }
@@ -47,14 +49,19 @@
   position: absolute;
   top: -0.2em;
   left: 0;
-  color: #b9cbd8;
+  color: v.$color-accent-blue;
   font-size: 2.75em;
   font-weight: 900;
   line-height: 0.8;
 }
 
+#reviews .reviews-column-left .review-quote-mark {
+  color: v.$color-accent-lavender;
+}
+
 #reviews .review-quote-close {
-  color: #8da8b8;
+  color: v.$color-accent-coral;
+  margin-inline-start: 0.1em;
   font-size: 0.88em;
   font-weight: 900;
 }
@@ -78,24 +85,6 @@
   #reviews .review-quote-mark {
     font-size: 2.35em;
   }
-}
-
-#reviews .reviews-source {
-  margin: 0.35em 0 0.5em 0;
-}
-
-#connect .connect-action {
-  margin: 0.35em 0 0.5em 0;
-}
-
-@media screen and (min-width: 737px) {
-  #connect .connect-action .button {
-    width: 136px;
-  }
-}
-
-#connect header.major:after {
-  display: none;
 }
 
 #reviews .content-group:first-of-type .media-title {

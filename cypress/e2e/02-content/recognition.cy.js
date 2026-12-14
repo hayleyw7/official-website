@@ -30,11 +30,11 @@ describe('recognition content', () => {
       'Coverage of my ND In Tech work',
       'Recommendation of my app Limerickster',
       'My role as founder',
+      'Recommendation of ND In Tech',
       'My role as co-founder',
       'My quoted industry insight',
       'Building and running CBN',
       "CBN's impact on the industry",
-      'Recommendation of ND In Tech',
     ]
 
     cy.get('#recognition .content-group article').should('have.length', descriptions.length).each(($article, index) => {
@@ -46,7 +46,51 @@ describe('recognition content', () => {
     })
   })
 
-  it('presents the pending NDIT Wikipedia article alongside CBN in media', () => {
+  it('lines up the title text, description, and button beside the icon', () => {
+    for (const width of [1280, 768, 320]) {
+      cy.viewport(width, 800)
+      cy.get('#recognition .card-with-icon, #organizations .card-with-icon').each(($card) => {
+        const card = $card[0]
+        const title = card.querySelector('.card-title-text').getBoundingClientRect()
+        const description = card.querySelector('p').getBoundingClientRect()
+        const button = card.querySelector('.button').getBoundingClientRect()
+        const icon = card.querySelector('.card-icon-slot').getBoundingClientRect()
+        expect(description.left).to.be.closeTo(title.left, 1)
+        expect(button.left).to.be.closeTo(title.left, 1)
+        expect(icon.right).to.be.lessThan(title.left)
+        const firstLineHeight = parseFloat(getComputedStyle(card.querySelector('.card-title-text')).lineHeight)
+        expect(icon.top + icon.height / 2).to.be.closeTo(title.top + firstLineHeight / 2, 1)
+        const lastDescription = card.querySelector('p:last-of-type').getBoundingClientRect()
+        expect(button.top - lastDescription.bottom).to.be.closeTo(10.4, 1)
+        if (width > 736) expect(button.width).to.be.closeTo(152, 1)
+      })
+      cy.assertNoHorizontalOverflow()
+    }
+  })
+
+  it('puts technology and industry coverage into separate groups', () => {
+    cy.get('#recognition .media-subgroup').should('have.length', 2)
+    cy.get('#recognition .media-subgroup[aria-label="Technology Industry"]').should('contain.text', 'Autistic Techie')
+    cy.get('#recognition .media-subgroup[aria-label="Cannabis Industry"]').should('contain.text', 'GEN Biotech News')
+  })
+
+  it('sizes industry headings between the card titles and parent heading', () => {
+    for (const width of [1280, 320]) {
+      cy.viewport(width, 800)
+      cy.get('#recognition .media-subgroup').each(($group) => {
+        const group = $group[0]
+        const labelSize = getComputedStyle(group.querySelector('.media-subgroup-title')).fontSize
+        const cardSize = getComputedStyle(group.querySelector('.card-title')).fontSize
+        const parentSize = getComputedStyle(group.closest('.content-group').querySelector('.media-title')).fontSize
+        expect(parseFloat(labelSize) - parseFloat(cardSize)).to.be.within(1, 2)
+        expect(parseFloat(labelSize)).to.be.lessThan(parseFloat(parentSize))
+        expect(parseFloat(getComputedStyle(group).marginTop)).to.be.at.least(16)
+      })
+      cy.assertNoHorizontalOverflow()
+    }
+  })
+
+  it('presents the NDIT Wikipedia article under Media & Publications', () => {
     cy.contains('#recognition .content-group', 'Media & Publications').within(() => {
       cy.contains('article h4', 'Wikipedia: ND In Tech').closest('article').within(() => {
         cy.get('p').should('have.text', 'My role as founder')
@@ -66,14 +110,14 @@ describe('recognition content', () => {
   it('uses the approved Sound Bytes description and Episode action', () => {
     cy.contains('#recognition article h4', 'Sound Bytes').closest('article').within(() => {
       cy.get('p').should('have.text', 'Recommendation of my app Limerickster')
-      cy.get('a.button').should('have.text', 'Episode (opens in new tab)')
+      cy.get('a.button').should('have.text', 'Episode')
     })
   })
 
   it('uses the approved book description and action', () => {
     cy.contains('#recognition article h4', 'The Cognitive Edge').closest('article').within(() => {
       cy.get('p').should('have.text', 'ND In Tech as a resource')
-      cy.get('a.button').should('have.text', 'Book (opens in new tab)')
+      cy.get('a.button').should('have.text', 'Book')
     })
   })
 
@@ -81,7 +125,7 @@ describe('recognition content', () => {
     cy.contains('#recognition article h4', 'Seed to Sound').closest('article')
       .find('p').should('have.text', 'Building and running CBN')
     cy.contains('#recognition article h4', 'Seed to Sound').closest('article')
-      .find('a.button').should('have.text', 'Episode (opens in new tab)')
+      .find('a.button').should('have.text', 'Episode')
   })
 
   it('gives the Code the Dream mark a tight light backing', () => {
@@ -105,7 +149,7 @@ describe('recognition content', () => {
     cy.contains('#recognition article h4', 'Autistic Techie').closest('article')
       .find('p').should('have.text', 'Recommendation of ND In Tech')
     cy.contains('#recognition article h4', 'Autistic Techie').closest('article')
-      .find('a.button').should('have.text', 'Episode (opens in new tab)')
+      .find('a.button').should('have.text', 'Episode')
       .and('have.attr', 'href', 'https://www.autistic-techie.com/coding-interviews-adhd-and-staying-focused-with-mihai-todor')
   })
 

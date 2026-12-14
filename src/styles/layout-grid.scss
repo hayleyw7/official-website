@@ -9,8 +9,8 @@
 }
 
 @media screen and (min-width: calc(v.$breakpoint-tablet + 1px)) {
-	:is(#portfolio, #organizations, #reviews, #recognition) > .container {
-		width: calc(60em - 4rem);
+	main .main > .container {
+		width: 60rem;
 	}
 }
 
@@ -38,64 +38,17 @@
 	width: 100%;
 }
 
-.last-intro-para {
-	margin-bottom: 0.2rem;
-}
-
-img.avatar {
-	max-height: 20rem;
-	max-width: 20rem;
-	border: 3px solid #f5f7f8;
-	outline-offset: -1px;
-	padding: 0;
-}
-
-
-@media screen and (min-width: 980px) {
-	.avatar-container {
-		display: flex;
-		justify-content: flex-end;
-		align-items: center;
-		margin: 0 auto;
-	}
-}
-
 @media screen and (max-width: v.$breakpoint-tablet) {
 	.container {
 		max-width: 100%;
 		width: 100%;
 	}
 
-	.avatar-container {
-		display: flex;
-		justify-content: center;
-	}
-
-	.avatar {
-		max-height: 23rem;
-		max-width: 23rem;
-	}
-
-	.skill-col	{
-		margin-bottom: 0;
-	}
-	
-	.skill {
-		margin-top: 0.5rem;
-	}
 }
 
 @media screen and (max-width: v.$breakpoint-mobile) {
 	.container {
 		max-width: calc(100% - 3em);
-	}
-
-	/* .skill {
-		flex: 1 1 100%;
-	} */
-
-	.embark-btn {
-		max-width: 85%;
 	}
 }
 
@@ -868,10 +821,6 @@ margin-left: -3em;
 		align-items: flex-end;
 	}
 
-	.row > .imp-medium {
-		order: -1;
-	}
-
 	.row > .col-1-medium {
 		width: 8.33333%;
 	}
@@ -1087,10 +1036,6 @@ margin-left: -3em;
 	#portfolio p,
 	#recognition p {
 		font-size: 110% ;
-	}
-
-	.footer-text {
-		margin-top: 4px;
 	}
 
 	.tagline {

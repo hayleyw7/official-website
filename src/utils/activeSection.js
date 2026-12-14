@@ -1,14 +1,12 @@
 import { sectionNavItems } from '../data/sectionNav.js'
 import { getNavInset } from './scrollToSection.js'
 
-export function getActiveSectionHref(scrollDirection = 'down', justLeftPageBottom = false) {
-  void scrollDirection
-  void justLeftPageBottom
+export function getActiveSectionHref() {
   const activationLine = getNavInset() + 8
   const atPageBottom = window.scrollY + window.innerHeight
     >= document.documentElement.scrollHeight - 2
 
-  if (atPageBottom) return '#connect'
+  if (atPageBottom) return sectionNavItems.at(-1).href
 
   let activeHref = sectionNavItems[0].href
 

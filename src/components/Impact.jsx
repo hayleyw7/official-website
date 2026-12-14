@@ -1,33 +1,39 @@
+import { useId } from 'react'
 import { impactAreas } from '../data/impact.js'
 
-const iconClasses = ['fa-code', 'fa-bolt', 'fa-camera-retro', 'fa-cog', 'fa-desktop', 'fa-calendar']
+const glyphs = { 'fa-code': '\uf121', 'fa-cog': '\uf013', 'fa-users': '\uf0c0' }
 
 export default function Impact() {
+  const iconId = useId()
+
   return (
-    <section id="impact" className="main style2">
+    <section id="impact" className="main style1">
+      <svg className="impact-icon-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          {impactAreas.map(({ icon }) => (
+            <mask key={icon} id={`${iconId}-${icon}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+              <rect width="100" height="100" fill="white" />
+              <text className="impact-icon-glyph" x="50" y="50" textAnchor="middle" dominantBaseline="central" fill="black">
+                {glyphs[icon]}
+              </text>
+            </mask>
+          ))}
+        </defs>
+      </svg>
       <div className="container">
-        <div className="major-icons-container-parent row gtr-150">
-          <div className="major-icons-container col-6 col-12-medium" aria-hidden="true">
-            <ul className="major-icons">
-              {iconClasses.map((icon, index) => (
-                <li key={icon}>
-                  <span className={`icon solid style${index + 1} major ${icon}`} />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="col-6 col-12-medium">
-            <header className="major">
-              <h2>
-                Professional &amp;
-                <span className="mobile-line-break"> Community Impact</span>
-              </h2>
-            </header>
-            {impactAreas.map(({ title, description }) => (
-              <div key={title}>
-                <h3>{title}</h3>
+        <div className="impact-copy">
+          <header className="major"><h2>Impact</h2></header>
+          <div className="impact-items">
+            {impactAreas.map(({ title, description, icon }) => (
+              <article className="impact-item" key={title}>
+                <h3>
+                  <svg className={`impact-icon ${icon}`} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                    <circle cx="50" cy="50" r="50" fill="currentColor" mask={`url(#${iconId}-${icon})`} />
+                  </svg>
+                  {title}
+                </h3>
                 <p>{description}</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>

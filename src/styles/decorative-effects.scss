@@ -1,36 +1,11 @@
 @use "variables" as v;
 
-/* Avatar */
-
-img.avatar {
-	aspect-ratio: 1;
-	border-radius: 50%;
-	max-height: 30rem;
-	max-width: 30rem;
-	object-fit: cover;
-}
-
 button.button.primary.expand-btn.medium {
 	margin-bottom: 0;
 }
 
 .hidden {
 	display: none;
-}
-
-.skill-col {
-	list-style: none;
-	padding: 0;
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.skill {
-	min-width: 0;
-}
-
-.techspace {
-	padding-top: 0;
 }
 
 p.tagline {
@@ -185,19 +160,12 @@ body.is-preload #header .embark-btn::after {
 }
 
 #profile h2,
+#impact h2,
 #portfolio h2,
 #recognition h2,
-#connect h2,
+#organizations h2,
+#reviews h2,
 .tagline {
-	color: v.$color-blue-gray;
-}
-
-#impact h2,
-#organizations h2 {
-	color: v.$color-nav-border;
-}
-
-#reviews h2 {
 	color: v.$color-blue-gray;
 }
 
@@ -205,39 +173,74 @@ body.is-preload #header .embark-btn::after {
 	color: v.$color-slate;
 }
 
-#recognition h2 {
-	color: v.$color-nav-border;
-}
-
-#recognition h3 {
-	color: v.$color-nav-text;
-}
-
+#recognition h3,
 #organizations h3 {
-	color: #ffffff;
-}
-
-#impact h3 {
-	color: v.$color-nav-text;
-}
-
-#reviews h3 {
 	color: v.$color-slate;
 }
 
-@media screen and (max-width: v.$breakpoint-tablet) {
-	img.avatar {
-		max-height: 20rem;
-		max-width: 20rem;
+#impact h3 {
+	color: v.$color-slate;
+}
+
+#impact {
+	text-align: left;
+}
+
+#impact .impact-items {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
+}
+
+@media screen and (min-width: 62em) {
+	#impact .impact-items {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
+	}
+
+	#impact .impact-item h3 {
+		align-items: flex-start;
+		flex-direction: column;
 	}
 }
 
-@media screen and (max-width: v.$breakpoint-mobile) {
-	img.avatar {
-		max-height: 15rem;
-		max-width: 15rem;
-	}
+#impact .impact-item h3 {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.65em;
+	margin-bottom: 0.3em;
+}
 
+#impact .impact-icon-defs {
+	position: absolute;
+}
+
+#impact .impact-icon-glyph {
+	font-family: v.$font-icon-solid;
+	font-size: 50px;
+	font-weight: 900;
+}
+
+#impact .impact-icon {
+	color: v.$color-accent-blue;
+	flex: none;
+	inline-size: 2em;
+	block-size: 2em;
+}
+
+#impact .impact-icon.fa-cog {
+	color: v.$color-accent-lavender;
+}
+
+#impact .impact-icon.fa-users {
+	color: v.$color-accent-coral;
+}
+
+#impact .impact-item p {
+	margin: 0;
+}
+
+@media screen and (max-width: v.$breakpoint-mobile) {
 	#header h1 {
 		font-size: 4rem;
 		padding-left: 1rem;
@@ -246,14 +249,6 @@ body.is-preload #header .embark-btn::after {
 	}
 }
 
-@media screen and (max-width: v.$breakpoint-tablet) {
-	.footer-text {
-		margin-top: -25px;
-	}
-}
-
-@media screen and (max-width: 500px) {
-	.footer-text span {
-		display: none;
-	}
+#reviews h3 {
+	color: v.$color-slate;
 }

@@ -58,13 +58,13 @@ describe('mobile and narrow layout', () => {
         })
       })
 
-      it('lays out section navigation in four items then three items', () => {
+      it('lays out section navigation in two rows of three items', () => {
         revealSectionNav()
         cy.get('#section-nav li').then(($items) => {
           const rows = [...$items].map((item) => item.getBoundingClientRect().top)
-          expect(new Set(rows.slice(0, 4)).size).to.eq(1)
-          expect(new Set(rows.slice(4)).size).to.eq(1)
-          expect(rows[4]).to.be.greaterThan(rows[0])
+          expect(new Set(rows.slice(0, 3)).size).to.eq(1)
+          expect(new Set(rows.slice(3)).size).to.eq(1)
+          expect(rows[3]).to.be.greaterThan(rows[0])
         })
         cy.get('#section-nav ul').should(($nav) => {
           const styles = getComputedStyle($nav[0])
@@ -93,20 +93,16 @@ describe('mobile and narrow layout', () => {
         }
       })
 
-      it('keeps the second navigation row centered with balanced visible gaps', () => {
+      it('aligns both navigation rows in three balanced columns', () => {
         revealSectionNav()
-        cy.get('#section-nav li:nth-child(5) a, #section-nav li:nth-child(6) a, #section-nav li:nth-child(7) a')
-          .then(($links) => {
-            const bounds = [...$links].map((link) => link.getBoundingClientRect())
-            const firstGap = bounds[1].left - bounds[0].right
-            const secondGap = bounds[2].left - bounds[1].right
-            const groupCenter = (bounds[0].left + bounds[2].right) / 2
-            const viewportCenter = $links[0].ownerDocument.documentElement.clientWidth / 2
-            expect(firstGap).to.be.greaterThan(0)
-            expect(secondGap).to.be.greaterThan(0)
-            expect(Math.abs(firstGap - secondGap)).to.be.lessThan(4)
-            expect(groupCenter).to.be.closeTo(viewportCenter, 8)
-          })
+        cy.get('#section-nav li a').should('have.length', 6).then(($links) => {
+          const bounds = [...$links].map((link) => link.getBoundingClientRect())
+          for (let column = 0; column < 3; column += 1) {
+            const first = bounds[column]
+            const second = bounds[column + 3]
+            expect((first.left + first.right) / 2).to.be.closeTo((second.left + second.right) / 2, 2)
+          }
+        })
       })
 
       it('keeps Embark full height and lets other sections size to their content', () => {
@@ -122,22 +118,12 @@ describe('mobile and narrow layout', () => {
         })
       })
 
-      it('centers the profile and technical skills as one About composition', () => {
+      it('centers the profile within About', () => {
         cy.get('#about')
           .should('have.css', 'display', 'flex')
           .and('have.css', 'flex-direction', 'column')
           .and('have.css', 'justify-content', 'center')
         cy.get('#about > #profile').should('exist')
-        cy.get('#about > #skills').should('exist')
-      })
-
-      it('keeps the skills panel in a compact two-column grid without overflow', () => {
-        cy.get('#skills .skill-col').should(($skills) => {
-          const style = getComputedStyle($skills[0])
-          expect(style.gridTemplateColumns.split(' ').length).to.equal(2)
-          expect($skills[0].getBoundingClientRect().right).to.be.at.most(width)
-        })
-        cy.get('#skills .skill').each(($skill) => cy.wrap($skill).should('be.visible'))
       })
 
       it('keeps the portrait responsive and circular', () => {
@@ -150,44 +136,10 @@ describe('mobile and narrow layout', () => {
         })
       })
 
-      it('lays out impact icons in two balanced rows of three', () => {
-        cy.get('#impact ul.major-icons li').then(($icons) => {
-          const rows = [...$icons].map((icon) => Math.round(icon.getBoundingClientRect().top))
-          expect(new Set(rows.slice(0, 3)).size).to.equal(1)
-          expect(new Set(rows.slice(3)).size).to.equal(1)
-          expect(rows[3]).to.be.greaterThan(rows[0])
-        })
-      })
-
-      it('keeps mobile Impact diamonds intact while reducing their glyphs', () => {
-        cy.get('#impact ul.major-icons li .icon').first().then(($icon) => {
-          const bounds = $icon[0].getBoundingClientRect()
-          const glyph = getComputedStyle($icon[0], '::before')
-      const expectedDiamond = width <= 360 ? 76.9 : 90.5
-      expect(bounds.width).to.be.closeTo(expectedDiamond, 1)
-      expect(bounds.height).to.be.closeTo(expectedDiamond, 1)
-          expect(glyph.fontSize).to.equal(width <= 360 ? '24px' : '26px')
-        })
-      })
-
-      it('keeps mobile Impact diamonds visually separated', () => {
-        cy.get('#impact ul.major-icons li .icon').then(($icons) => {
-          const firstRow = [...$icons].slice(0, 3).map((icon) => icon.getBoundingClientRect())
-          expect(firstRow[1].left).to.be.greaterThan(firstRow[0].right)
-          expect(firstRow[2].left).to.be.greaterThan(firstRow[1].right)
-        })
-      })
-
-      it('keeps Impact icons grouped at the 506px layout transition', () => {
-        cy.viewport(506, 844)
-        cy.visitHome()
-        cy.get('#impact ul.major-icons').should(($icons) => {
-          expect(getComputedStyle($icons[0]).justifyContent).to.equal('center')
-          const bounds = $icons[0].getBoundingClientRect()
-          const first = $icons[0].querySelector('li').getBoundingClientRect()
-          const last = $icons[0].querySelector('li:last-child').getBoundingClientRect()
-          expect(first.left).to.be.greaterThan(bounds.left)
-          expect(last.right).to.be.lessThan(bounds.right)
+      it('keeps each Impact icon next to its heading without overflow', () => {
+        cy.get('#impact .impact-item h3').should('have.length', 3).each(($heading) => {
+          cy.wrap($heading).find('.impact-icon').should('be.visible')
+          expect($heading[0].getBoundingClientRect().right).to.be.at.most(width)
         })
       })
 
@@ -204,14 +156,11 @@ describe('mobile and narrow layout', () => {
         })
       })
 
-      it('keeps the intro heading as one concise role title', () => {
-        cy.get('#profile .main-content h2')
-          .should('have.text', 'Usability-Focused Engineering')
+      it('shows the short About and Impact headings', () => {
+        cy.get('#profile h2')
+          .should('have.text', 'About')
           .and('not.have.descendants', '.mobile-line-break')
-        cy.get('#impact h2 .mobile-line-break')
-          .should('have.css', 'display', 'block')
-          .and('have.css', 'white-space', 'nowrap')
-          .and('contain.text', 'Community Impact')
+        cy.get('#impact h2').should('have.text', 'Impact')
       })
 
       it('matches organization card heading size to recognition cards', () => {
@@ -221,8 +170,8 @@ describe('mobile and narrow layout', () => {
       })
 
       it('keeps organization action spacing aligned with recognition cards', () => {
-        cy.get('#recognition .content-group article').each(($article) => {
-          cy.wrap($article).find('p').should('have.css', 'margin-bottom', '12px')
+        cy.get('#recognition article > p:last-of-type, #organizations article > p:last-of-type').each(($description) => {
+          expect(parseFloat(getComputedStyle($description[0]).marginBottom)).to.be.closeTo(10.4, 0.1)
         })
         cy.get('#organizations .organization-role').each(($role) => {
           expect(parseFloat(getComputedStyle($role[0]).marginBottom)).to.be.lessThan(8)

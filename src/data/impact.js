@@ -1,17 +1,20 @@
 export const impactAreas = [
   {
-    title: 'Engineering Complex Workflows',
+    title: 'Engineering',
+    icon: 'fa-code',
     description:
-      'Built end-to-end features across e-commerce, education, and biopharmaceutical lifecycle management. Focused on making complex workflows usable and reliable through thoughtful interfaces, testing, debugging, and attention to data integrity.',
+      "Builds accessible, reliable full-stack software, primarily for e\u2011commerce, with experience in education and biopharma. Makes games, apps, and weird little tools through Bunhouse Labs, because it's fun to make things.",
   },
   {
-    title: 'Operations & Automation',
+    title: 'Operations',
+    icon: 'fa-cog',
     description:
       'Managed operations and marketing across multiple functions and locations, including highly regulated laboratory environments. Improved logistics and business workflows through automation.',
   },
   {
-    title: 'Community Leadership & Mentorship',
+    title: 'Community',
+    icon: 'fa-users',
     description:
-      'Founded Neurodiversity In Tech (ND In Tech) and co-founded Colorado Badged Network (CBN), building professional communities centered on connection and support. Instructs and mentors adults from underrepresented backgrounds at a nonprofit code school. Shares industry experience and perspectives through panels, interviews, and discussions.',
+      'Founded Neurodiversity In Tech and co-founded Colorado Badged Network. Mentors adults from underrepresented backgrounds at Code the Dream and shares industry experience through panels and interviews.',
   },
 ]

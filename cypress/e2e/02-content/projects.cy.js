@@ -1,91 +1,49 @@
-import { projects } from '../../fixtures/contracts.js'
+describe('portfolio content', () => {
+  it('keeps toys and tools together without overflowing the card', () => {
+    cy.visitHome()
+    for (const width of [320, 390, 440, 1280]) {
+      cy.viewport(width, 844)
+      cy.get('.portfolio-studio-phrase').should(([phrase]) => {
+        const text = phrase.ownerDocument.createRange()
+        text.selectNodeContents(phrase)
+        expect(text.getClientRects()).to.have.length(1)
+        const column = phrase.closest('p').getBoundingClientRect()
+        expect(text.getBoundingClientRect().right).to.be.at.most(column.right + 1)
+      })
+    }
+  })
 
-describe('projects content', () => {
   beforeEach(() => cy.visitHome())
 
-  it('renders the project groups and cards without omissions or duplicates', () => {
-    cy.get('#portfolio .content-group').should('have.length', Object.keys(projects).length)
+  it('keeps Explore at the standard button width without overflowing its card', () => {
+    for (const width of [1280, 768, 390, 320]) {
+      cy.viewport(width, 800)
+      cy.get('#portfolio .portfolio-studio .button').should(([$button]) => {
+        const button = $button.getBoundingClientRect()
+        const card = $button.closest('article').getBoundingClientRect()
+        const column = $button.closest('article').querySelector('.portfolio-studio-copy').getBoundingClientRect()
+        expect(button.width).to.be.closeTo(width <= 736 ? Math.min(152, column.width) : 152, 1)
+        expect(button.right).to.be.at.most(card.right)
+      })
+      cy.assertNoHorizontalOverflow()
+    }
+  })
 
-    Object.entries(projects).forEach(([group, cards]) => {
-      cy.get('#portfolio .content-group').contains('h3', group).should('exist')
-      cy.contains('#portfolio .content-group', group).within(() => {
-        cy.get('article').should('have.length', cards.length)
-        cy.get('h4').then(($headings) => {
-          expect([...$headings].map((heading) => heading.innerText.trim())).to.deep.equal(cards)
+  it('links to Bunhouse Labs instead of listing individual apps', () => {
+    cy.get('#portfolio h2').should('have.text', 'Portfolio')
+    cy.get('#portfolio a').should('have.length', 1)
+      .and('have.text', 'Explore')
+      .and('have.attr', 'href', 'https://bunhouselabs.com/')
+    cy.get('#portfolio article').should('have.length', 1)
+      .and('have.css', 'background-color', 'rgb(245, 247, 248)')
+      .and('have.css', 'border-top-width', '0px').within(() => {
+      cy.get('h3').should('have.text', 'Bunhouse Labs').and('have.css', 'text-align', 'left')
+      cy.get('p').should('have.text', 'My indie studio for games, toys, and tools.')
+      cy.get('img').should('have.attr', 'src', '/images/bunhouse-logo.svg')
+        .and(($img) => {
+          expect($img[0].naturalWidth).to.be.greaterThan(0)
+          expect($img[0].getBoundingClientRect().width).to.be.at.least(48)
         })
-      })
-    })
-  })
-
-  it('pairs every project card with descriptive copy and one action', () => {
-    cy.get('#portfolio .content-group article').should('have.length', 7).each(($article) => {
-      cy.wrap($article).within(() => {
-        cy.get('h4').invoke('text').should('not.be.empty')
-        cy.get('p').invoke('text').should('have.length.greaterThan', 10)
-        cy.get('.actions.special .button').should('have.length', 1).and('not.have.text', '')
-      })
-    })
-  })
-
-  it('uses the approved Affirming Access and Frankesso taglines', () => {
-    cy.contains('#portfolio article h4', 'Affirming Access').closest('article')
-      .find('p').should('have.text', 'Gotta go? Find safe restrooms near you!')
-    cy.contains('#portfolio article h4', 'Frankesso').closest('article')
-      .find('p').should('have.text', 'Need AI when offline? Meet this agent!')
-  })
-
-  it('uses distinct verbs for movie and restroom discovery', () => {
-    cy.contains('#portfolio article h4', 'Rancid Tomatillos').closest('article')
-      .find('p').should('have.text', 'Movie night? Discover your next favorite!')
-    cy.contains('#portfolio article h4', 'Affirming Access').closest('article')
-      .find('p').should('have.text', 'Gotta go? Find safe restrooms near you!')
-  })
-
-  it('uses the approved Critterwave and Whimsy Grove taglines', () => {
-    cy.contains('#portfolio article h4', 'Critterwave').closest('article')
-      .find('p').should('have.text', 'Want to battle? Defeat waves of critters!')
-    cy.contains('#portfolio article h4', 'Whimsy Grove').closest('article')
-      .find('p').should('have.text', 'Feeling whimsical? Create a dreamscape!')
-  })
-
-  it('keeps Flickmoji commented out of the rendered portfolio', () => {
-    cy.contains('#portfolio article h4', 'Flickmoji').should('not.exist')
-  })
-
-  it('links Whimsy Grove to its itch.io release', () => {
-    cy.contains('#portfolio article h4', 'Whimsy Grove').closest('article').within(() => {
-      cy.get('p').should('contain.text', 'Feeling whimsical? Create a dreamscape!')
-      cy.get('a.button').should('have.text', 'Play (opens in new tab)').and('have.attr', 'href', 'https://bunhouse.itch.io/whimsy-grove/')
-    })
-  })
-
-  it('temporarily hides Digital Bug-Out Bag', () => {
-    cy.contains('#portfolio article h4', 'Digital Bug-Out Bag').should('not.exist')
-  })
-
-  it('uses the approved centered Decisionator favicon', () => {
-    cy.contains('#portfolio article h4', 'Decisionator').find('img.entity-icon')
-      .should('be.visible')
-      .and(($img) => {
-        expect($img[0].complete).to.equal(true)
-        expect($img[0].naturalWidth).to.be.greaterThan(0)
-      })
-      .should('have.attr', 'src', '/images/decisionator-favicon.svg')
-
-    cy.request('/images/decisionator-favicon.svg').then(({ body }) => {
-      const doc = new DOMParser().parseFromString(body, 'image/svg+xml')
-      expect(doc.querySelector('parsererror')).to.equal(null)
-      expect(doc.documentElement.getAttribute('viewBox')).to.equal('0 0 32 32')
-
-      const face = doc.querySelectorAll('rect')[1]
-      expect(Number(face.getAttribute('x')) + Number(face.getAttribute('width')) / 2).to.equal(16)
-      expect(Number(face.getAttribute('y')) + Number(face.getAttribute('height')) / 2).to.equal(16)
-
-      const centers = [...doc.querySelectorAll('circle')].map((circle) => [
-        Number(circle.getAttribute('cx')),
-        Number(circle.getAttribute('cy')),
-      ])
-      expect(centers).to.deep.equal([[11, 11], [21, 21], [16, 16], [21, 11], [11, 21]])
     })
   })
 })

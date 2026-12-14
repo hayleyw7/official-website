@@ -5,7 +5,10 @@ describe('browser-facing security contracts', () => {
     cy.get('a[target="_blank"]').each(($link) => {
       cy.wrap($link).should('have.attr', 'rel').and('match', /\bnoopener\b/).and('match', /\bnoreferrer\b/)
     })
-    cy.get('a[target="_blank"]').should('have.length', 26)
+    cy.get('a[href^="https://"]').each(($link) => {
+      cy.wrap($link).should('have.attr', 'target', '_blank')
+    })
+    cy.get('a[href^="mailto:"]').should('not.have.attr', 'target')
   })
 
   it('does not inject inline event handlers or executable URLs', () => {

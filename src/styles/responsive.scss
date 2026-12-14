@@ -4,7 +4,7 @@
 
 @media screen and (max-width: v.$breakpoint-wide) {
 		body, input, select, textarea {
-			font-size: 14pt;
+			font-size: calc(7rem / 6);
 		}
 
 	#header {
@@ -13,98 +13,19 @@
 }
 
 @media screen and (min-width: calc(v.$breakpoint-tablet + 1px)) and (max-width: v.$breakpoint-wide) {
-	ul.major-icons li {
-		padding: 2em;
-	}
-
-	ul.major-icons li .icon {
-		height: 8em;
-		line-height: 8em;
-		width: 8em;
-	}
 }
 
 /* Large */
-
-@media screen and (min-width: calc(v.$breakpoint-tablet + 1px)) {
-	#impact ul.major-icons {
-		column-gap: 1.5rem;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		row-gap: 2rem;
-	}
-
-	.skill-col {
-		box-sizing: border-box;
-		display: flex;
-		column-gap: 0.75rem;
-		justify-content: space-between;
-		margin-left: 0;
-		margin-right: 0;
-		padding-left: 0;
-		padding-right: 0;
-		width: 100%;
-	}
-
-	.skill {
-		flex: 1 1 0;
-		min-width: 0;
-		overflow-wrap: anywhere;
-		text-align: center;
-	}
-}
-
-@media screen and (min-width: calc(v.$breakpoint-tablet + 1px)) and (max-width: v.$breakpoint-desktop) {
-	#profile .main-content-container {
-		width: 54%;
-	}
-
-	#profile .imp-medium {
-		width: 46%;
-	}
-
-	#profile img.avatar {
-		max-height: 20rem;
-		max-width: 20rem;
-	}
-}
 
 @media screen and (min-width: 990px) and (max-width: v.$breakpoint-desktop) {
 	html {
 		--section-padding-x: 3em;
 	}
-
-	#skills .row > .col-6 {
-		width: 100%;
-	}
-}
-
-@media screen and (min-width: calc(v.$breakpoint-tablet + 1px)) {
-	#about {
-		--section-padding-y: 2em;
-	}
-
-	#skills .row > .col-6 {
-		width: 100%;
-	}
-
-	.avatar-container.image.fit {
-		display: flex;
-		justify-content: flex-end;
-		align-items: center;
-	}
-
-	.avatar-container.image.fit img {
-		width: auto;
-	}
 }
 
 @media screen and (max-width: v.$breakpoint-desktop) {
 	body, input, select, textarea {
-		font-size: 13pt;
-	}
-
-	#impact h2 .mobile-line-break {
-		display: block;
+		font-size: 1.083333333rem;
 	}
 
 	h1 br, h2 br, h3 br, h4 br, h5 br, h6 br {
@@ -112,20 +33,6 @@
 	}
 
 /* List */
-
-	ul.major-icons li {
-		padding: 2em;
-	}
-
-	ul.major-icons li .icon {
-		height: 8em;
-		line-height: 8em;
-		width: 8em;
-	}
-
-	.main.style2 {
-		background-attachment: scroll;
-	}
 
 	/* Header */
 
@@ -145,107 +52,8 @@
 
 /* Medium */
 
-@media screen and (min-width: 851px) and (max-width: v.$breakpoint-tablet) {
-	#profile .main-content-container,
-	#profile .imp-medium {
-		width: 50%;
-	}
-
-	#profile .imp-medium {
-		order: initial;
-	}
-
-	#profile .avatar-container.image.fit {
-		justify-content: flex-end;
-	}
-
-	#impact ul.major-icons {
-		grid-template-columns: repeat(6, 4.5em);
-		justify-content: center;
-		row-gap: 0;
-	}
-
-	#impact ul.major-icons li {
-		padding: 0.75em 0;
-	}
-
-	#impact ul.major-icons li .icon {
-		height: 4.5em;
-		line-height: 4.5em;
-		width: 4.5em;
-	}
-
-}
-
 @media screen and (max-width: v.$breakpoint-tablet) {
-	.avatar-container.image.fit {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-	}
-
-	.avatar-container.image.fit img {
-		width: auto;
-	}
-
-	.avatar {
-		margin-left: 0;
-		margin-right: 0;
-	}
-
-	.skill-col {
-		padding-block: 0.4rem;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.2rem 0.35rem;
-		margin-left: 0;
-		margin-right: 0;
-		width: 100%;
-		box-sizing: border-box;
-	}
-
-	.skill {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0.25rem 0.35rem;
-		text-align: center;
-		line-height: 1.2;
-		overflow-wrap: anywhere;
-		margin-top: 0;
-	}
-
 	/* List */
-
-	.major-icons-container {
-		margin-bottom: 2.25em;
-		width: 100%;
-		justify-content: stretch;
-		align-items: stretch;
-	}
-
-	ul.major-icons {
-		grid-template-columns: repeat(3, auto);
-		justify-content: center;
-		row-gap: 3rem;
-		column-gap: min(3.35rem, 8vw);
-		height: auto;
-		align-content: start;
-		width: 100%;
-	}
-
-	ul.major-icons li {
-		padding: 0.25rem 0;
-	}
-
-	ul.major-icons li .icon {
-		height: 5.25rem;
-		line-height: 5.25rem;
-		width: 5.25rem;
-	}
-
-	ul.major-icons li .icon:before {
-		font-size: 50px;
-	}
 
 	/* Header */
 
@@ -254,17 +62,6 @@
 	}
 
 	/* One Two Three */
-
-	#profile,
-	#impact {
-		text-align: center;
-	}
-
-	#profile p,
-	#impact h3,
-	#impact p {
-		text-align: left;
-	}
 
 	#portfolio p,
 	#reviews p,
@@ -276,7 +73,6 @@
 	html {
 		--section-padding-y: 3em;
 		--section-padding-x: 3em;
-		--section-internal-gap: 1.25em;
 	}
 }
 
@@ -284,7 +80,7 @@
 
 @media screen and (max-width: v.$breakpoint-small) {
 	body, input, select, textarea {
-		font-size: 12pt;
+		font-size: 1rem;
 	}
 
 	h1 {
@@ -304,30 +100,6 @@
 	}
 
 	/* List */
-
-	ul.major-icons {
-		grid-template-columns: repeat(3, auto);
-		justify-content: center;
-		row-gap: 1.35rem;
-		column-gap: min(3.35rem, 8vw);
-		height: auto;
-		align-content: start;
-		width: 100%;
-	}
-
-	ul.major-icons li {
-		padding: 0.5rem 0.15rem;
-	}
-
-	ul.major-icons li .icon {
-		height: 3.75rem;
-		line-height: 3.75rem;
-		width: 3.75rem;
-	}
-
-	ul.major-icons li .icon:before {
-		font-size: 30px;
-	}
 
 	/* Icon */
 
@@ -375,28 +147,6 @@
 		padding-bottom: calc(var(--section-padding-y) + 0.75em);
 	}
 
-	#skills {
-		margin-top: 0.5em;
-		margin-bottom: 0.5em;
-	}
-
-	#profile .avatar-container.image.fit {
-		padding-top: 0.5em;
-	}
-
-}
-
-@media screen and (min-width: 737px) {
-	#skills {
-		margin-top: 0.75em;
-	}
-}
-
-@media screen and (min-width: v.$breakpoint-wide) {
-	#profile .avatar-container {
-		transform: translateY(0.75em);
-	}
-
 }
 
 /* XSmall */
@@ -405,50 +155,6 @@
 	.main > .container,
 	#contact > .container {
 		max-width: 100%;
-	}
-
-	.skill-col {
-		gap: 0.15rem 0.15rem;
-		padding-block: 0.35rem;
-		font-size: 0.95em;
-	}
-
-	.skill {
-		padding: 0.2rem 0.3rem;
-	}
-
-	ul.major-icons {
-		row-gap: 2.25rem;
-		column-gap: 2.25rem;
-		margin-top: 1.5rem;
-		grid-template-columns: repeat(3, 4rem);
-		justify-content: center;
-		padding-inline: 0;
-		box-sizing: border-box;
-	}
-
-	#impact .major-icons-container {
-		padding-top: 0;
-		box-sizing: border-box;
-	}
-
-	#impact ul.major-icons {
-		margin-top: 0.9rem;
-	}
-
-	ul.major-icons li {
-		padding: 0;
-		box-sizing: border-box;
-	}
-
-	ul.major-icons li .icon {
-		height: 4rem;
-		line-height: 4rem;
-		width: 4rem;
-	}
-
-	ul.major-icons li .icon:before {
-		font-size: 26px;
 	}
 
 	#portfolio p,
@@ -462,10 +168,6 @@
 	#reviews h3,
 	#recognition h3 {
 		font-size: 140%;
-	}
-
-	.mobile-line-break {
-		display: block;
 	}
 
 	/* Button */
@@ -509,19 +211,6 @@
 }
 
 @media screen and (max-width: 360px) {
-	ul.major-icons {
-		grid-template-columns: repeat(3, 3.4rem);
-	}
-
-	ul.major-icons li .icon {
-		height: 3.4rem;
-		line-height: 3.4rem;
-		width: 3.4rem;
-	}
-
-	ul.major-icons li .icon:before {
-		font-size: 24px;
-	}
 }
 
 /* XXSmall */

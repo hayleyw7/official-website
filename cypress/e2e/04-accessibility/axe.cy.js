@@ -24,4 +24,15 @@ describe('automated accessibility', () => {
       })
     })
   })
+  it('gives links to different destinations distinct accessible names', () => {
+    cy.visitHome()
+    cy.injectAxe()
+    cy.window().then(async (win) => {
+      const result = await win.axe.run(win.document, {
+        runOnly: ['identical-links-same-purpose'],
+      })
+      const unresolved = [...result.violations, ...result.incomplete]
+      expect(unresolved.map(({ id }) => id)).to.deep.equal([])
+    })
+  })
 })

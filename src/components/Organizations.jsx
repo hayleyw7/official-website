@@ -3,7 +3,7 @@ import RecognitionCard from './RecognitionCard.jsx'
 
 export default function Organizations() {
   return (
-    <section id="organizations" className="main style2 special">
+    <section id="organizations" className="main style1 special">
       <div className="container">
         <header className="major"><h2>Organizations</h2></header>
         <h3 className="sr-only">Organizations</h3>

@@ -34,9 +34,12 @@ describe('semantic accessibility', () => {
     cy.get('footer#contact').should('have.attr', 'aria-label', 'Contact')
   })
 
-  it('keeps the footer focused on social links after moving email to Connect', () => {
+  it('offers a labeled email icon in the footer', () => {
     cy.get('#contact .footer-text').should('not.exist')
-    cy.get('#contact a').should('have.length', 3)
+    cy.get('#contact a').should('have.length', 4)
+    cy.get('#contact a[href^="mailto:"]').should('have.attr', 'aria-label', 'Send email')
+    cy.get('#contact a[href^="mailto:"]').should('not.have.attr', 'target')
+    cy.get('#section-nav a[href="#connect"], main #connect').should('not.exist')
   })
 
   it('marks the active section in the page navigation', () => {
@@ -51,9 +54,8 @@ describe('semantic accessibility', () => {
   })
 
   it('announces external links that open in a new tab', () => {
-    cy.get('#portfolio .content-group a').first()
-      .find('.sr-only')
-      .should('contain.text', '(opens in new tab)')
+    cy.get('#portfolio a').first()
+      .should('have.attr', 'aria-label', 'Explore Bunhouse Labs (opens in new tab)')
     cy.get('footer a[href^="https://"]').first()
       .invoke('attr', 'aria-label')
       .should('match', /\(opens in new tab\)$/)
