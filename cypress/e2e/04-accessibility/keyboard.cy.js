@@ -32,8 +32,8 @@ describe('keyboard accessibility', () => {
       ...recognitionTitles.slice(0, 12),
       'LinkedIn profile (opens in new tab)',
       'GitHub profile (opens in new tab)',
-      'Send email',
       'Twitter profile (opens in new tab)',
+      'Send email',
     ]
 
     cy.get('a[href]').then(($links) => {
