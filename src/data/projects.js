@@ -6,14 +6,14 @@ export const projectGroups = [
       {
         title: 'Critterwave',
         description: 'Want to battle? Defeat waves of critters!',
-        url: 'https://bunhouse.itch.io/critterwave',
+        url: 'https://bunhouselabs.itch.io/critterwave',
         iconUrl: '/images/critterwave-favicon.svg',
         label: 'Play',
       },
       {
         title: 'Whimsy Grove',
         description: 'Feeling whimsical? Create a dreamscape!',
-        url: 'https://bunhouse.itch.io/whimsy-grove/',
+        url: 'https://bunhouselabs.itch.io/whimsy-grove/',
         iconUrl: '/images/whimsy-grove-mushroom.svg',
         label: 'Play',
       },
