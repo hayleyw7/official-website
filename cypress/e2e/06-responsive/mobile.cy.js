@@ -10,7 +10,7 @@ describe('mobile and narrow layout', () => {
     ['short phone', 390, 420],
   ]
 
-  it('uses solid slate on mobile but keeps the desktop navbar translucent', () => {
+  it('uses solid slate behind the navbar on mobile and desktop', () => {
     cy.viewport(390, 800)
     cy.visitHome()
     revealSectionNav()
@@ -18,7 +18,7 @@ describe('mobile and narrow layout', () => {
       .and('match', /^rgb\(/)
     cy.viewport(1280, 800)
     cy.get('#section-nav').should('have.css', 'background-color')
-      .and('match', /^rgba\(.*0\.96\)$/)
+      .and('match', /^rgb\(/)
   })
 
   viewports.forEach(([name, width, height]) => {
