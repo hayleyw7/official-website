@@ -211,6 +211,12 @@ body.is-preload #header .embark-btn::after {
 	margin-bottom: 0.3em;
 }
 
+@media screen and (width < 62em) {
+	#impact .impact-item h3 {
+		align-items: center;
+	}
+}
+
 #impact .impact-icon-defs {
 	position: absolute;
 }
