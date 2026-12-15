@@ -16,7 +16,9 @@ describe('header and introduction content', () => {
   })
 
   it('renders all introduction paragraphs without truncating their core claims', () => {
-    cy.get('#profile p').should('have.length', 3)
+    cy.get('#profile p').should('have.length', 2).first()
+      .should('contain.text', 'intuitive experiences. Develops features and internal tools')
+    cy.get('#profile p').last().should('contain.text', 'Always diving into new models')
     cy.get('#profile').should('contain.text', 'Usability-focused software engineer translating complex challenges into thoughtful, intuitive experiences.')
     cy.get('#profile').should('contain.text', 'untangles production bugs')
     cy.get('#profile').should('contain.text', 'multi-agent workflows')
