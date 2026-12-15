@@ -15,6 +15,6 @@ export const impactAreas = [
     title: 'Community',
     icon: 'fa-users',
     description:
-      'Founded Neurodiversity In Tech and co-founded Colorado Badged Network. Mentors adults from underrepresented backgrounds at Code the Dream and shares industry experience through panels and interviews.',
+      'Founded Neurodiversity In Tech and co-founded Colorado Badged Network. Mentored adults from underrepresented backgrounds at Code the Dream. Shares industry experience through panels and interviews.',
   },
 ]
