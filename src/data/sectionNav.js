@@ -3,7 +3,7 @@ export const sectionNavItems = [
   { label: 'Impact', href: '#impact', target: '#impact' },
   { label: 'Portfolio', href: '#portfolio', target: '#portfolio' },
   { label: 'Orgs', href: '#organizations', target: '#organizations' },
-  { label: 'Recognition', href: '#recognition', target: '#recognition' },
+  { label: 'Highlights', href: '#recognition', target: '#recognition' },
   { label: 'Reviews', href: '#reviews', target: '#reviews' },
 ]
 

@@ -10,6 +10,17 @@ describe('mobile and narrow layout', () => {
     ['short phone', 390, 420],
   ]
 
+  it('uses solid slate on mobile but keeps the desktop navbar translucent', () => {
+    cy.viewport(390, 800)
+    cy.visitHome()
+    revealSectionNav()
+    cy.get('#section-nav').should('have.css', 'background-color')
+      .and('match', /^rgb\(/)
+    cy.viewport(1280, 800)
+    cy.get('#section-nav').should('have.css', 'background-color')
+      .and('match', /^rgba\(.*0\.96\)$/)
+  })
+
   viewports.forEach(([name, width, height]) => {
     context(name, () => {
       beforeEach(() => {
@@ -78,16 +89,27 @@ describe('mobile and narrow layout', () => {
           .should('have.css', 'font-weight', '600')
       })
 
-      it('fits the 11px small-screen navigation across supported phone widths', () => {
+      it('fits the larger labels in a shorter navbar across phone widths', () => {
         for (const width of [320, 360, 384, 412, 480]) {
           cy.viewport(width, 844)
           cy.visitHome()
           revealSectionNav()
-          cy.get('#section-nav a').each(($link) => {
-            const bounds = $link[0].getBoundingClientRect()
+          cy.get('#section-nav').should(([$nav]) => {
+            expect($nav.getBoundingClientRect().height).to.be.at.most(93)
+          })
+          cy.get('#section-nav a[href="#recognition"]').invoke('attr', 'aria-current', 'page')
+          cy.get('#section-nav a').each(([$link]) => {
+            const bounds = $link.getBoundingClientRect()
+            const label = $link.ownerDocument.createRange()
+            label.selectNodeContents($link)
+            const text = label.getBoundingClientRect()
+            expect(getComputedStyle($link).fontSize).to.equal('14px')
+            expect(getComputedStyle($link).textTransform).to.equal('none')
+            expect(bounds.height).to.be.at.least(44)
             expect(bounds.left).to.be.at.least(0)
             expect(bounds.right).to.be.at.most(width)
-            expect(bounds.width).to.be.greaterThan(0)
+            expect(text.left).to.be.at.least(bounds.left - 1)
+            expect(text.right).to.be.at.most(bounds.right + 1)
           })
           cy.assertNoHorizontalOverflow()
         }
@@ -101,6 +123,15 @@ describe('mobile and narrow layout', () => {
             const first = bounds[column]
             const second = bounds[column + 3]
             expect((first.left + first.right) / 2).to.be.closeTo((second.left + second.right) / 2, 2)
+            const textCenter = (link) => {
+              const range = link.ownerDocument.createRange()
+              range.selectNodeContents(link)
+              const label = range.getBoundingClientRect()
+              return label.top + label.height / 2
+            }
+            const linkCenterGap = (second.top + second.height / 2) - (first.top + first.height / 2)
+            const labelCenterGap = textCenter($links[column + 3]) - textCenter($links[column])
+            expect(linkCenterGap - labelCenterGap).to.be.closeTo(7, 1)
           }
         })
       })

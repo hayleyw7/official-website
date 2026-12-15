@@ -2,7 +2,7 @@ export const sections = [
   { id: 'about', heading: 'About' },
   { id: 'impact', heading: 'Impact' },
   { id: 'portfolio', heading: 'Portfolio' },
-  { id: 'recognition', heading: 'Recognition' },
+  { id: 'recognition', heading: 'Highlights' },
   { id: 'reviews', heading: 'Reviews' },
 ]
 
@@ -11,7 +11,7 @@ export const sectionNav = [
   { label: 'Impact', href: '#impact' },
   { label: 'Portfolio', href: '#portfolio' },
   { label: 'Orgs', href: '#organizations' },
-  { label: 'Recognition', href: '#recognition' },
+  { label: 'Highlights', href: '#recognition' },
   { label: 'Reviews', href: '#reviews' },
 ]
 

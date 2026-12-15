@@ -43,11 +43,12 @@ describe('section heading alignment', () => {
     for (const width of [1280, 320]) {
       cy.viewport(width, 800)
       cy.get(headings).should('have.length', 6).each(($heading) => {
-        cy.wrap($heading).should('have.css', 'text-align', 'left')
+        cy.wrap($heading).should('have.css', 'text-align', 'left').and('have.css', 'font-weight', '700')
         const heading = $heading[0]
         const rail = heading.closest('.container')
         expect(heading.getBoundingClientRect().left).to.be.closeTo(rail.getBoundingClientRect().left, 1)
       })
+      cy.get('main h3').each(($heading) => cy.wrap($heading).should('have.css', 'font-weight', '700'))
       cy.get('#header h1').should('have.css', 'text-align', 'center')
       cy.assertNoHorizontalOverflow()
     }
