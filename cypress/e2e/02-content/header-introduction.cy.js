@@ -24,6 +24,11 @@ describe('header and introduction content', () => {
     cy.get('#profile').should('contain.text', 'multi-agent workflows')
   })
 
+  it('emphasizes only the opening role in the About copy', () => {
+    cy.get('#profile p strong').should('have.length', 1)
+      .and('have.text', 'Usability-focused software engineer')
+  })
+
   it('shows the About heading', () => {
     cy.get('#profile h2').should('have.text', 'About')
   })
