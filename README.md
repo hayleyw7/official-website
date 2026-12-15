@@ -21,7 +21,7 @@ The page is a single scrolling portfolio with alternating light and dark section
 | **Impact** | `#impact` | Professional and community impact |
 | **Reviews** | `#reviews` | Quotes grouped by company |
 | **Portfolio** | `#portfolio` | Video games and web applications |
-| **Recognition** | `#recognition` | Awards, panels, and media coverage |
+| **Highlights** | `#recognition` | Awards, panels, and media coverage |
 | **Connect** | `#connect` | Email action before the social-link footer |
 
 After scrolling past the hero, a **sticky section nav** appears with links to each major section. Nav items stay aligned to section boundaries (accounting for nav height), update `aria-current="page"` as you scroll, and support direct hash URLs such as `/#portfolio`.

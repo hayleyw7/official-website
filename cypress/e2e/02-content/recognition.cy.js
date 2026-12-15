@@ -84,9 +84,36 @@ describe('recognition content', () => {
         const parentSize = getComputedStyle(group.closest('.content-group').querySelector('.media-title')).fontSize
         expect(parseFloat(labelSize) - parseFloat(cardSize)).to.be.within(1, 2)
         expect(parseFloat(labelSize)).to.be.lessThan(parseFloat(parentSize))
-        expect(parseFloat(getComputedStyle(group).marginTop)).to.be.at.least(16)
+        if (width <= 736 && group.previousElementSibling.matches('.media-title')) {
+          const heading = group.previousElementSibling.getBoundingClientRect()
+          const label = group.querySelector('.media-subgroup-title').getBoundingClientRect()
+          const firstCard = group.querySelector('.card-title').getBoundingClientRect()
+          expect(label.top - heading.bottom).to.be.within(7, 9)
+          expect(firstCard.top - label.bottom).to.be.greaterThan(label.top - heading.bottom)
+        } else {
+          expect(parseFloat(getComputedStyle(group).marginTop)).to.be.at.least(16)
+        }
       })
       cy.assertNoHorizontalOverflow()
+    }
+  })
+
+  it('tightens the gap between industry groups only on phones', () => {
+    for (const width of [320, 390, 1280]) {
+      cy.viewport(width, 800)
+      cy.get('#recognition .media-subgroup + .media-subgroup')
+        .should('have.css', 'margin-top', width <= 736 ? '16px' : '28px')
+    }
+  })
+
+  it('gives Media & Publications more weight than its industry headings at every width', () => {
+    for (const width of [320, 390, 1280]) {
+      cy.viewport(width, 800)
+      cy.contains('#recognition .media-title', 'Media & Publications')
+        .should('have.css', 'font-weight', '700')
+      cy.get('#recognition .media-subgroup-title').each(($heading) => {
+        cy.wrap($heading).should('have.css', 'font-weight', '600')
+      })
     }
   })
 

@@ -24,7 +24,7 @@ describe('keyboard accessibility', () => {
       'Impact',
       'Portfolio',
       'Orgs',
-      'Recognition',
+      'Highlights',
       'Reviews',
       'Explore Bunhouse Labs (opens in new tab)',
       'Neurodiversity In Tech',

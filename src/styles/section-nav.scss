@@ -91,8 +91,30 @@
 
 }
 
-@media screen and (max-width: v.$breakpoint-mobile) {
+@media screen and (max-width: v.$breakpoint-small) {
+  .section-nav {
+    background-color: v.$color-slate;
+  }
+
+  .section-nav ul {
+    padding-block: 0.125rem;
+  }
+
   .section-nav a {
-    font-size: 11px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .section-nav li:nth-child(-n + 3) a {
+    padding-block: calc(0.35em + 3.5px) calc(0.35em - 3.5px);
+  }
+
+  .section-nav li:nth-child(n + 4) a {
+    padding-block: calc(0.35em - 3.5px) calc(0.35em + 3.5px);
+  }
+
+  .section-nav a:focus-visible {
+    outline-offset: -2px;
   }
 }

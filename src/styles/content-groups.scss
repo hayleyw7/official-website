@@ -119,7 +119,6 @@
   }
 }
 
-#portfolio .card-title,
 #organizations .card-title,
 #recognition .card-title {
   font-weight: 600;
@@ -135,6 +134,14 @@
 }
 
 @media screen and (max-width: v.$breakpoint-small) {
+  #recognition .content-group:has(> .media-subgroup) > .media-title {
+    margin-block-end: 0.5rem;
+  }
+
+  #recognition .media-title + .media-subgroup {
+    margin-block-start: 0;
+  }
+
   #recognition .content-group .media-subgroup-title {
     font-size: 1.27em;
   }
@@ -175,4 +182,10 @@
 
 #recognition .media-subgroup + .media-subgroup {
   margin-top: 1.75rem;
+}
+
+@media screen and (max-width: v.$breakpoint-small) {
+  #recognition .media-subgroup + .media-subgroup {
+    margin-top: 1rem;
+  }
 }

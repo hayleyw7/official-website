@@ -15,7 +15,7 @@ export default function Recognition() {
   return (
     <section id="recognition" className="main style1 special">
       <div className="container">
-        <header className="major"><h2>Recognition</h2></header>
+        <header className="major"><h2>Highlights</h2></header>
         {recognitionGroups.map((group) => (
           <section className="content-group" key={group.title}>
             <h3 className="media-title">{group.title}</h3>
