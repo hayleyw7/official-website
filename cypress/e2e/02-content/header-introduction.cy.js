@@ -27,6 +27,7 @@ describe('header and introduction content', () => {
   it('emphasizes only the opening role in the About copy', () => {
     cy.get('#profile p strong').should('have.length', 1)
       .and('have.text', 'Usability-focused software engineer')
+      .and('have.css', 'font-weight', '700')
   })
 
   it('shows the About heading', () => {
