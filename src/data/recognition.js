@@ -87,7 +87,7 @@ export const recognitionGroups = [
         url: 'https://www.listennotes.com/podcasts/seed-to-sound/episode-2-colorado-badged-R6JEiGH-2SQ/',
         iconUrl: '/images/icons/seed-to-sound.jpg',
         roundLogo: true,
-        label: 'Episode',
+        label: 'Podcast',
       },
       {
         title: 'The Rooster',
