@@ -59,9 +59,9 @@ describe('external links', () => {
     cy.get('#portfolio a').should('have.length', 1).assertExternalLinkIsSafe()
   })
 
-  it('puts work and contact links before Twitter in the footer', () => {
+  it('puts the email action after the website links in the footer', () => {
     cy.get('#contact .icons a .label').then(($labels) => {
-      expect([...$labels].map((label) => label.textContent)).to.deep.equal(['LinkedIn', 'GitHub', 'Email', 'Twitter'])
+      expect([...$labels].map((label) => label.textContent)).to.deep.equal(['LinkedIn', 'GitHub', 'Twitter', 'Email'])
     })
   })
 
