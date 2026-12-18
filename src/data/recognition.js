@@ -55,7 +55,7 @@ export const recognitionGroups = [
         description: 'Recommendation of my app Limerickster',
         iconUrl: '/images/sound-bytes.jpg',
         url: 'https://www.youtube.com/watch?v=dBemPSROip8&t=2196s',
-        label: 'Episode',
+        label: 'Video',
       },
       {
         title: 'Wikipedia: ND In Tech',
@@ -87,7 +87,7 @@ export const recognitionGroups = [
         url: 'https://www.listennotes.com/podcasts/seed-to-sound/episode-2-colorado-badged-R6JEiGH-2SQ/',
         iconUrl: '/images/icons/seed-to-sound.jpg',
         roundLogo: true,
-        label: 'Episode',
+        label: 'Podcast',
       },
       {
         title: 'The Rooster',
@@ -104,7 +104,7 @@ export const recognitionGroups = [
         url: 'https://www.autistic-techie.com/coding-interviews-adhd-and-staying-focused-with-mihai-todor',
         iconUrl: '/images/autistic-techie-brain.png',
         iconFallback: 'AT',
-        label: 'Episode',
+        label: 'Podcast',
       },
     ],
   },
