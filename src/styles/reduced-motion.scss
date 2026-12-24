@@ -12,6 +12,15 @@
     transition-duration: 0.01ms;
   }
 
+  /* The decorative cloud and hover rain are static for reduced-motion users. */
+  #header .inner,
+  #header .inner .actions,
+  #header .cloud-container .fa-cloud,
+  #header .cloud-container .fa-tint {
+    animation: none;
+    transition: none;
+  }
+
   #header .header,
   #header .header *,
   #header .tagline,
