@@ -9,10 +9,10 @@ button.button.primary.expand-btn.medium {
 }
 
 p.tagline {
-	background: v.$color-white;
+	background: rgba(v.$color-white, 0.8);
 	box-sizing: border-box;
 	left: 50%;
-	opacity: 0.8;
+	opacity: 1;
 	padding-top: 1.25rem;
 	padding-bottom: 1.25rem;
 	padding-left: 1.25rem;
@@ -150,8 +150,24 @@ main h3 {
   transition: opacity 2s ease;
 }
 
+/* Preserve the hero's original artwork and let custom text spacing reflow. */
+#header h1 {
+  overflow-wrap: anywhere;
+}
+
+#header p.tagline {
+  color: v.$color-slate;
+  opacity: 1;
+  white-space: normal;
+}
+
+#header .tagline-prefix,
+#header .tagline-role {
+  white-space: normal;
+}
+
 body.is-preload .header,
-body.is-preload .tagline,
+body.is-preload #header p.tagline,
 body.is-preload h1,
 body.is-preload #header .embark-btn,
 body.is-preload #header .embark-btn::after {
@@ -249,7 +265,7 @@ body.is-preload #header .embark-btn::after {
 
 @media screen and (max-width: v.$breakpoint-mobile) {
 	#header h1 {
-		font-size: 4rem;
+		font-size: clamp(2.5rem, 15vw, 4rem);
 		padding-left: 1rem;
 		padding-right: 1rem;
 		padding-bottom: 1rem;

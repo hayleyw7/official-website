@@ -23,6 +23,41 @@ describe('accessible reading layout', () => {
     cy.assertNoHorizontalOverflow()
   })
 
+  it('keeps the complete hero name and role visible with WCAG text spacing', () => {
+    for (const width of [320, 390, 1280]) {
+      cy.viewport(width, 800)
+      cy.visitHome()
+      cy.document().then((doc) => {
+        const style = doc.createElement('style')
+        style.textContent = `
+          * { line-height: 1.5 !important; letter-spacing: 0.12em !important;
+              word-spacing: 0.16em !important; }
+          p { margin-block-end: 2em !important; }
+        `
+        doc.head.append(style)
+      })
+      cy.get('#header h1, #header .tagline').each(($text) => {
+        const node = $text[0]
+        const range = node.ownerDocument.createRange()
+        range.selectNodeContents(node)
+        for (const rect of range.getClientRects()) {
+          expect(rect.left).to.be.at.least(-1)
+          expect(rect.right).to.be.at.most(width + 1)
+        }
+      })
+      cy.assertNoHorizontalOverflow()
+    }
+  })
+
+  it('keeps the original translucent tagline band with readable dark text', () => {
+    cy.visitHome()
+    cy.get('body').should('not.have.class', 'is-preload')
+    cy.get('#header .tagline')
+      .should('have.css', 'background-color', 'rgba(255, 255, 255, 0.8)')
+      .and('have.css', 'color', 'rgb(51, 60, 68)')
+      .and('have.css', 'opacity', '1')
+  })
+
   it('lets body copy scale to 200% of the default text size', () => {
     cy.viewport(640, 900)
     cy.visitHome()
