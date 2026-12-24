@@ -54,7 +54,7 @@ describe('accessible reading layout', () => {
     cy.get('body').should('not.have.class', 'is-preload')
     cy.get('#header .tagline')
       .should('have.css', 'background-color', 'rgba(255, 255, 255, 0.8)')
-      .and('have.css', 'color', 'rgb(51, 60, 68)')
+      .and('have.css', 'color', 'rgb(91, 108, 126)')
       .and('have.css', 'opacity', '1')
   })
 
