@@ -13,6 +13,29 @@ describe('document metadata', () => {
     cy.get('link[rel="icon"]').should('have.attr', 'href', '/images/favicon.ico')
   })
 
+  it('sets one canonical homepage URL', () => {
+    cy.get('link[rel="canonical"]')
+      .should('have.length', 1)
+      .and('have.attr', 'href', 'https://hayw.dev/')
+  })
+
+  it('publishes robots.txt and a sitemap with the canonical homepage', () => {
+    cy.request('/robots.txt').then(({ status, body }) => {
+      expect(status).to.eq(200)
+      expect(body).to.include('User-agent: *')
+      expect(body).to.include('Allow: /')
+      expect(body).to.include('Sitemap: https://hayw.dev/sitemap.xml')
+    })
+    cy.request('/sitemap.xml').then(({ status, body }) => {
+      expect(status).to.eq(200)
+      const sitemap = new DOMParser().parseFromString(body, 'application/xml')
+      expect(sitemap.querySelector('parsererror')).to.be.null
+      const locations = sitemap.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'loc')
+      expect(locations).to.have.length(1)
+      expect(locations[0].textContent).to.eq('https://hayw.dev/')
+    })
+  })
+
   it('provides complete Open Graph metadata', () => {
     const expected = {
       title: 'Hayley Witherell',
